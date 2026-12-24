@@ -1,0 +1,23 @@
+# AttnRes-style DHF pilot queue (quick improvement over static channel-SE DHF)
+# Run AFTER the main paper_v2_queue finishes (single RTX 5070 must stay serial):
+#   python3 pipeline/run_queue.py --queue experiments/queue_pilot_attnres.yaml --dry-run
+#   python3 pipeline/run_queue.py --queue experiments/queue_pilot_attnres.yaml
+# Comparisons:
+#   v2_dhf_attnres_nocoordatt_seed0 vs v2_dcca_mal_seed0 (C0, no DHF)
+#   v2_dhf_attnres_nocoordatt_seed0 vs v2_dhf_nocoordatt_seed0 (C2, old conv DHF)
+#   v2_full_attnres_seed0 vs v2_full_seed0 (old full: CoordAtt+DHF conv)
+
+defaults:
+  seed: 0
+
+runs:
+  - id: v2_dhf_attnres_nocoordatt_seed0
+    config: DEIM-main/configs/paper_v2/v2_dhf_attnres_nocoordatt_seed0.yml
+    output_dir: outputs/paper_v2/v2_dhf_attnres_nocoordatt_seed0
+    seed: 0
+    notes: "Pilot DHF-v2: AttnRes depth attention + replace memory mode, no CoordAtt, on DCCA+MAL"
+  - id: v2_full_attnres_seed0
+    config: DEIM-main/configs/paper_v2/v2_full_attnres_seed0.yml
+    output_dir: outputs/paper_v2/v2_full_attnres_seed0
+    seed: 0
+    notes: "Pilot DHF-v2: full model with AttnRes depth attention + replace memory mode + CoordAtt"

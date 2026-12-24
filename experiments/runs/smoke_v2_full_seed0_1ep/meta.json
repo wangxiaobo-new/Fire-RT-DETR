@@ -1,0 +1,28 @@
+{
+  "run_id": "smoke_v2_full_seed0_1ep",
+  "status": "done",
+  "started_at": "2026-12-17T23:55:55",
+  "finished_at": "2026-12-17T23:57:59",
+  "git_commit": "fe76848bc2a1bf095f576f91ae43f4eb8b2ce868",
+  "git_dirty": true,
+  "config": "DEIM-main/configs/paper_v2/v2_full_seed0.yml",
+  "overrides": [
+    "epoches=1"
+  ],
+  "seed": 0,
+  "output_dir": "outputs/paper_v2_smoke/smoke_v2_full_seed0_1ep",
+  "command": [
+    "/home/wxb/apps/anaconda3/envs/mambavision/bin/python3",
+    "DEIM-main/train.py",
+    "-c",
+    "DEIM-main/configs/paper_v2/v2_full_seed0.yml",
+    "-u",
+    "epoches=1",
+    "--output-dir",
+    "outputs/paper_v2_smoke/smoke_v2_full_seed0_1ep",
+    "--seed",
+    "0"
+  ],
+  "notes": "pipeline smoke: 1 epoch full v2 config on clean_split_v2",
+  "return_code": 0
+}

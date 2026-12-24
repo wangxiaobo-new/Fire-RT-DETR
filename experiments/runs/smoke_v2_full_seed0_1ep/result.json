@@ -1,0 +1,33 @@
+{
+  "run_id": "smoke_v2_full_seed0_1ep",
+  "status": "done",
+  "return_code": 0,
+  "finished_at": "2026-12-17T23:57:59",
+  "epochs_completed": 1,
+  "last_epoch": 0,
+  "best_epoch": 0,
+  "best_val_AP": 6.952031125503426e-05,
+  "best_val_AP50": 0.00046099559061967026,
+  "best_val_AP75": 0.0,
+  "best_val_AR1": 0.0,
+  "best_val_AR10": 0.001020408163265306,
+  "best_val_AR100": 0.030612244897959183,
+  "best_metrics_list": [
+    6.952031125503426e-05,
+    0.00046099559061967026,
+    0.0,
+    0.0,
+    8.753479519800668e-05,
+    0.0006479981517353229,
+    0.0,
+    0.001020408163265306,
+    0.030612244897959183,
+    0.0,
+    0.01,
+    0.052000000000000005
+  ],
+  "last_val_AP": 6.952031125503426e-05,
+  "n_parameters": 48014104,
+  "mean_epoch_time_sec": 100.75871658325195,
+  "raw_metric_key": "test_coco_eval_bbox"
+}

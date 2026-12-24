@@ -1,0 +1,24 @@
+{
+  "run_id": "v2_dhf_attnres_nocoordatt_seed0",
+  "status": "done",
+  "started_at": "2026-12-22T08:41:44",
+  "finished_at": "2026-12-22T12:18:45",
+  "git_commit": "946bf2ec536af5412cac6c7fea72a3c1cf8b0f22",
+  "git_dirty": true,
+  "config": "DEIM-main/configs/paper_v2/v2_dhf_attnres_nocoordatt_seed0.yml",
+  "overrides": [],
+  "seed": 0,
+  "output_dir": "outputs/paper_v2/v2_dhf_attnres_nocoordatt_seed0",
+  "command": [
+    "/home/wxb/apps/anaconda3/envs/mambavision/bin/python3",
+    "DEIM-main/train.py",
+    "-c",
+    "DEIM-main/configs/paper_v2/v2_dhf_attnres_nocoordatt_seed0.yml",
+    "--output-dir",
+    "outputs/paper_v2/v2_dhf_attnres_nocoordatt_seed0",
+    "--seed",
+    "0"
+  ],
+  "notes": "Pilot DHF-v2: AttnRes depth attention + replace memory mode, no CoordAtt, on DCCA+MAL",
+  "return_code": 0
+}

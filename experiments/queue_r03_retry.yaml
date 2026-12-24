@@ -1,0 +1,10 @@
+# Retry of the only failed main-queue run (v2_dcca_r03_seed0 hung at epoch 18 on 2026-12-21).
+# Runs after the AttnRes pilot queue finishes (single RTX 5070 serial).
+defaults:
+  seed: 0
+runs:
+  - id: v2_dcca_r03_seed0_retry
+    config: DEIM-main/configs/paper_v2/v2_dcca_r03_seed0_retry.yml
+    output_dir: outputs/paper_v2/v2_dcca_r03_seed0_retry
+    seed: 0
+    notes: "retry of v2_dcca_r03_seed0 (DCCA-only ratio=0.30) after GPU hang"

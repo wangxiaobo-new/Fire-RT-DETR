@@ -1,0 +1,13 @@
+# 1-epoch end-to-end pipeline smoke test on the v2 full config.
+# Uses a separate output dir; does NOT enter the main experiment registry outputs.
+defaults:
+  seed: 0
+
+runs:
+  - id: smoke_v2_full_seed0_1ep
+    config: DEIM-main/configs/paper_v2/v2_full_seed0.yml
+    output_dir: outputs/paper_v2_smoke/smoke_v2_full_seed0_1ep
+    overrides:
+      - epoches=1
+    seed: 0
+    notes: "pipeline smoke: 1 epoch full v2 config on clean_split_v2"

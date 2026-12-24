@@ -1,0 +1,24 @@
+{
+  "run_id": "v2_full_attnres_seed0",
+  "status": "done",
+  "started_at": "2026-12-22T12:18:45",
+  "finished_at": "2026-12-22T15:59:43",
+  "git_commit": "daaed14508a3d9dcb75789616868a3c5c65b4ba1",
+  "git_dirty": true,
+  "config": "DEIM-main/configs/paper_v2/v2_full_attnres_seed0.yml",
+  "overrides": [],
+  "seed": 0,
+  "output_dir": "outputs/paper_v2/v2_full_attnres_seed0",
+  "command": [
+    "/home/wxb/apps/anaconda3/envs/mambavision/bin/python3",
+    "DEIM-main/train.py",
+    "-c",
+    "DEIM-main/configs/paper_v2/v2_full_attnres_seed0.yml",
+    "--output-dir",
+    "outputs/paper_v2/v2_full_attnres_seed0",
+    "--seed",
+    "0"
+  ],
+  "notes": "Pilot DHF-v2: full model with AttnRes depth attention + replace memory mode + CoordAtt",
+  "return_code": 0
+}

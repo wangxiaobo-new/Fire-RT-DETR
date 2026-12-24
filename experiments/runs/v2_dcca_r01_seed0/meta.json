@@ -1,0 +1,24 @@
+{
+  "run_id": "v2_dcca_r01_seed0",
+  "status": "done",
+  "started_at": "2026-12-21T12:17:01",
+  "finished_at": "2026-12-21T15:54:07",
+  "git_commit": "1f73804c0479973c546ce83f5ceb26e6d476e752",
+  "git_dirty": true,
+  "config": "DEIM-main/configs/paper_v2/v2_dcca_r01_seed0.yml",
+  "overrides": [],
+  "seed": 0,
+  "output_dir": "outputs/paper_v2/v2_dcca_r01_seed0",
+  "command": [
+    "/home/wxb/apps/anaconda3/envs/mambavision/bin/python3",
+    "DEIM-main/train.py",
+    "-c",
+    "DEIM-main/configs/paper_v2/v2_dcca_r01_seed0.yml",
+    "--output-dir",
+    "outputs/paper_v2/v2_dcca_r01_seed0",
+    "--seed",
+    "0"
+  ],
+  "notes": "M2 DCCA-only ratio=(0.10,0.10) sensitivity",
+  "return_code": 0
+}

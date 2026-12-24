@@ -1,0 +1,213 @@
+task: detection
+model: DEIM
+criterion: DEIMCriterion
+postprocessor: PostProcessor
+eval_spatial_size:
+- 512
+- 512
+checkpoint_freq: 15
+stop_epoch: 150
+output_dir: outputs/paper_v2/v2_mal_seed1
+print_freq: 200
+sync_bn: false
+find_unused_parameters: false
+use_amp: true
+scaler:
+  type: GradScaler
+  enabled: true
+use_ema: true
+ema:
+  type: ModelEMA
+  decay: 0.9999
+  warmups: 2000
+  start: 0
+DEIM:
+  backbone: PResNet
+  encoder: HS3_HybridEncoder
+  decoder: DFINETransformer
+PResNet:
+  depth: 50
+  variant: d
+  freeze_at: -1
+  return_idx:
+  - 1
+  - 2
+  - 3
+  num_stages: 4
+  freeze_norm: true
+  pretrained: false
+  local_model_dir: ./weights/resnets/
+HS3_HybridEncoder:
+  in_channels:
+  - 512
+  - 1024
+  - 2048
+  feat_strides:
+  - 8
+  - 16
+  - 32
+  hidden_dim: 256
+  use_encoder_idx:
+  - 2
+  num_encoder_layers: 1
+  nhead: 8
+  dim_feedforward: 1024
+  dropout: 0.1
+  enc_act: gelu
+  expansion: 1.0
+  depth_mult: 1
+  act: silu
+  version: rt_detrv2
+  use_dcca: false
+  dcca_ratio:
+  - 0.2
+  - 0.2
+DFINETransformer:
+  feat_channels:
+  - 256
+  - 256
+  - 256
+  feat_strides:
+  - 8
+  - 16
+  - 32
+  hidden_dim: 256
+  num_levels: 3
+  num_layers: 6
+  num_queries: 300
+  eval_idx: -1
+  num_denoising: 100
+  label_noise_ratio: 0.5
+  box_noise_scale: 1.0
+  reg_max: 32
+  reg_scale: 4
+  layer_scale: 1
+  num_points:
+  - 4
+  - 4
+  - 4
+  cross_attn_method: default
+  query_select_method: default
+PostProcessor:
+  num_top_queries: 300
+use_focal_loss: true
+DEIMCriterion:
+  weight_dict:
+    loss_mal: 1
+    loss_bbox: 5
+    loss_giou: 2
+  losses:
+  - mal
+  - boxes
+  alpha: 0.75
+  gamma: 2.0
+  use_uni_set: false
+  matcher:
+    type: HungarianMatcher
+    weight_dict:
+      cost_class: 2
+      cost_bbox: 5
+      cost_giou: 2
+    alpha: 0.25
+    gamma: 2.0
+num_classes: 1
+remap_mscoco_category: true
+evaluator:
+  type: CocoEvaluator
+  iou_types:
+  - bbox
+train_dataloader:
+  type: DataLoader
+  total_batch_size: 8
+  shuffle: true
+  num_workers: 0
+  drop_last: true
+  dataset:
+    type: CocoDetection
+    img_folder: /home/wxb/mamba-main/VMamba/imagedata/clean_split_v2/train
+    ann_file: /home/wxb/mamba-main/VMamba/imagedata/clean_split_v2/train/annotations_for_training.json
+    return_masks: false
+    transforms:
+      type: Compose
+      ops:
+      - type: RandomPhotometricDistort
+        p: 0.1
+      - type: SanitizeBoundingBoxes
+        min_size: 1
+      - type: Resize
+        size:
+        - 512
+        - 512
+      - type: ConvertPILImage
+        dtype: float32
+        scale: true
+      - type: ConvertBoxes
+        fmt: cxcywh
+        normalize: true
+      policy:
+        name: stop_epoch
+        epoch:
+        - 40
+        - 70
+        - 130
+        ops:
+        - Mosaic
+        - RandomPhotometricDistort
+        - RandomZoomOut
+        - RandomIoUCrop
+  collate_fn:
+    type: BatchImageCollateFunction
+    base_size: 512
+    base_size_repeat: 3
+    stop_epoch: 130
+    mixup_prob: 0.0
+    mixup_epochs:
+    - 0
+    - 0
+val_dataloader:
+  type: DataLoader
+  dataset:
+    type: CocoDetection
+    img_folder: /home/wxb/mamba-main/VMamba/imagedata/clean_split_v2/val
+    ann_file: /home/wxb/mamba-main/VMamba/imagedata/clean_split_v2/val/annotations_for_training.json
+    return_masks: false
+    transforms:
+      type: Compose
+      ops:
+      - type: Resize
+        size:
+        - 512
+        - 512
+      - type: ConvertPILImage
+        dtype: float32
+        scale: true
+  shuffle: false
+  total_batch_size: 8
+  num_workers: 0
+  drop_last: false
+  collate_fn:
+    type: BatchImageCollateFunction
+epoches: 150
+lrsheduler: flatcosine
+lr_gamma: 0.05
+warmup_iter: 8000
+flat_epoch: 140
+no_aug_epoch: 20
+optimizer:
+  type: AdamW
+  params:
+  - params: ^(?=.*backbone)(?!.*norm).*$
+    lr: 0.0002
+  - params: ^(?=.*(?:norm|bn)).*$
+    weight_decay: 0.0
+    lr: 0.0001
+  lr: 0.0002
+  betas:
+  - 0.9
+  - 0.999
+  weight_decay: 0.0001
+clip_max_norm: 0.1
+freeze:
+  trainable_modules: []
+  frozen_modules: []
+  freeze_bn_stats: true

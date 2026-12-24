@@ -1,0 +1,24 @@
+{
+  "run_id": "v2_mal_g05_seed1",
+  "status": "done",
+  "started_at": "2026-12-23T08:06:33",
+  "finished_at": "2026-12-23T11:15:47",
+  "git_commit": "722dcd715d6f781573d743438d0bfe5d3962ee94",
+  "git_dirty": true,
+  "config": "DEIM-main/configs/paper_v2/v2_mal_g05_seed1.yml",
+  "overrides": [],
+  "seed": 1,
+  "output_dir": "outputs/paper_v2/v2_mal_g05_seed1",
+  "command": [
+    "/home/wxb/apps/anaconda3/envs/mambavision/bin/python3",
+    "DEIM-main/train.py",
+    "-c",
+    "DEIM-main/configs/paper_v2/v2_mal_g05_seed1.yml",
+    "--output-dir",
+    "outputs/paper_v2/v2_mal_g05_seed1",
+    "--seed",
+    "1"
+  ],
+  "notes": "MAL-only gamma=0.5 seed1 confirmation",
+  "return_code": 0
+}

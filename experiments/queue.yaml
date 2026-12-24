@@ -1,0 +1,136 @@
+# paper_v2 experiment queue (MEAS-D-26-21771 revision)
+# All configs: DEIM-main/configs/paper_v2/<id>.yml
+# Uniform protocol: clean_split_v2, pretrained=False, explicit freeze block,
+# 150 epochs, seed listed per run, outputs under outputs/paper_v2/<id>.
+# Submit: python3 pipeline/run_queue.py --queue experiments/queue.yaml --dry-run
+# Run:    python3 pipeline/run_queue.py --queue experiments/queue.yaml
+# Completed runs are skipped automatically; registry: experiments/registry.csv
+
+defaults:
+  seed: 0
+
+runs:
+  # ---------------- Round 1: core 8-combination ablation (A4) ----------------
+  - id: v2_base_seed0
+    config: DEIM-main/configs/paper_v2/v2_base_seed0.yml
+    output_dir: outputs/paper_v2/v2_base_seed0
+    seed: 0
+    notes: "M0 baseline: PResNet + HS3(use_dcca=False) + DFINE + VFL; clean_split_v2"
+  - id: v2_dhf_seed0
+    config: DEIM-main/configs/paper_v2/v2_dhf_seed0.yml
+    output_dir: outputs/paper_v2/v2_dhf_seed0
+    seed: 0
+    notes: "M1 DHF only; clean_split_v2"
+  - id: v2_dcca_seed0
+    config: DEIM-main/configs/paper_v2/v2_dcca_seed0.yml
+    output_dir: outputs/paper_v2/v2_dcca_seed0
+    seed: 0
+    notes: "M2 DCCA only; clean_split_v2"
+  - id: v2_mal_seed0
+    config: DEIM-main/configs/paper_v2/v2_mal_seed0.yml
+    output_dir: outputs/paper_v2/v2_mal_seed0
+    seed: 0
+    notes: "M3 MAL only; clean_split_v2"
+  - id: v2_dhf_dcca_seed0
+    config: DEIM-main/configs/paper_v2/v2_dhf_dcca_seed0.yml
+    output_dir: outputs/paper_v2/v2_dhf_dcca_seed0
+    seed: 0
+    notes: "M4 DHF + DCCA; clean_split_v2"
+  - id: v2_dhf_mal_seed0
+    config: DEIM-main/configs/paper_v2/v2_dhf_mal_seed0.yml
+    output_dir: outputs/paper_v2/v2_dhf_mal_seed0
+    seed: 0
+    notes: "M5 DHF + MAL; clean_split_v2"
+  - id: v2_dcca_mal_seed0
+    config: DEIM-main/configs/paper_v2/v2_dcca_mal_seed0.yml
+    output_dir: outputs/paper_v2/v2_dcca_mal_seed0
+    seed: 0
+    notes: "M6 DCCA + MAL; clean_split_v2"
+  - id: v2_full_seed0
+    config: DEIM-main/configs/paper_v2/v2_full_seed0.yml
+    output_dir: outputs/paper_v2/v2_full_seed0
+    seed: 0
+    notes: "M7 full: DHF + DCCA + MAL; clean_split_v2"
+
+  # ---------------- Round 2: CoordAtt / DHF attribution controls (A5) ----------------
+  - id: v2_coordatt_only_seed0
+    config: DEIM-main/configs/paper_v2/v2_coordatt_only_seed0.yml
+    output_dir: outputs/paper_v2/v2_coordatt_only_seed0
+    seed: 0
+    notes: "C1 CoordAtt-only on top of DCCA+MAL; compare C0=v2_dcca_mal_seed0, C3=v2_full_seed0"
+  - id: v2_dhf_nocoordatt_seed0
+    config: DEIM-main/configs/paper_v2/v2_dhf_nocoordatt_seed0.yml
+    output_dir: outputs/paper_v2/v2_dhf_nocoordatt_seed0
+    seed: 0
+    notes: "C2 DHF without CoordAtt on top of DCCA+MAL; compare C0=v2_dcca_mal_seed0, C3=v2_full_seed0"
+
+  # ---------------- Round 3: extra seeds for key rows (A4) ----------------
+  - id: v2_base_seed1
+    config: DEIM-main/configs/paper_v2/v2_base_seed1.yml
+    output_dir: outputs/paper_v2/v2_base_seed1
+    seed: 1
+    notes: "M0 baseline seed1"
+  - id: v2_dcca_seed1
+    config: DEIM-main/configs/paper_v2/v2_dcca_seed1.yml
+    output_dir: outputs/paper_v2/v2_dcca_seed1
+    seed: 1
+    notes: "M2 DCCA only seed1"
+  - id: v2_full_seed1
+    config: DEIM-main/configs/paper_v2/v2_full_seed1.yml
+    output_dir: outputs/paper_v2/v2_full_seed1
+    seed: 1
+    notes: "M7 full seed1"
+  - id: v2_base_seed2
+    config: DEIM-main/configs/paper_v2/v2_base_seed2.yml
+    output_dir: outputs/paper_v2/v2_base_seed2
+    seed: 2
+    notes: "M0 baseline seed2"
+  - id: v2_dcca_seed2
+    config: DEIM-main/configs/paper_v2/v2_dcca_seed2.yml
+    output_dir: outputs/paper_v2/v2_dcca_seed2
+    seed: 2
+    notes: "M2 DCCA only seed2"
+  - id: v2_full_seed2
+    config: DEIM-main/configs/paper_v2/v2_full_seed2.yml
+    output_dir: outputs/paper_v2/v2_full_seed2
+    seed: 2
+    notes: "M7 full seed2"
+
+  # ---------------- Round 4: MAL gamma sensitivity (B3) ----------------
+  - id: v2_mal_g05_seed0
+    config: DEIM-main/configs/paper_v2/v2_mal_g05_seed0.yml
+    output_dir: outputs/paper_v2/v2_mal_g05_seed0
+    seed: 0
+    notes: "M3 MAL-only gamma=0.5 sensitivity"
+  - id: v2_mal_g10_seed0
+    config: DEIM-main/configs/paper_v2/v2_mal_g10_seed0.yml
+    output_dir: outputs/paper_v2/v2_mal_g10_seed0
+    seed: 0
+    notes: "M3 MAL-only gamma=1.0 sensitivity"
+  - id: v2_mal_g15_seed0
+    config: DEIM-main/configs/paper_v2/v2_mal_g15_seed0.yml
+    output_dir: outputs/paper_v2/v2_mal_g15_seed0
+    seed: 0
+    notes: "M3 MAL-only gamma=1.5 sensitivity"
+  - id: v2_mal_g25_seed0
+    config: DEIM-main/configs/paper_v2/v2_mal_g25_seed0.yml
+    output_dir: outputs/paper_v2/v2_mal_g25_seed0
+    seed: 0
+    notes: "M3 MAL-only gamma=2.5 sensitivity"
+  - id: v2_mal_g30_seed0
+    config: DEIM-main/configs/paper_v2/v2_mal_g30_seed0.yml
+    output_dir: outputs/paper_v2/v2_mal_g30_seed0
+    seed: 0
+    notes: "M3 MAL-only gamma=3.0 sensitivity"
+
+  # ---------------- Round 5: DCCA ratio sensitivity (B2) ----------------
+  - id: v2_dcca_r01_seed0
+    config: DEIM-main/configs/paper_v2/v2_dcca_r01_seed0.yml
+    output_dir: outputs/paper_v2/v2_dcca_r01_seed0
+    seed: 0
+    notes: "M2 DCCA-only ratio=(0.10,0.10) sensitivity"
+  - id: v2_dcca_r03_seed0
+    config: DEIM-main/configs/paper_v2/v2_dcca_r03_seed0.yml
+    output_dir: outputs/paper_v2/v2_dcca_r03_seed0
+    seed: 0
+    notes: "M2 DCCA-only ratio=(0.30,0.30) sensitivity"

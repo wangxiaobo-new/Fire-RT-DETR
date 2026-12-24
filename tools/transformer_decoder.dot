@@ -1,0 +1,46 @@
+digraph TransformerDecoder {
+  rankdir=TB;
+  size="6,10";
+  ratio=fill;
+  dpi=200;
+  nodesep=0.9;
+  ranksep=1.1;
+  node [fontname="Helvetica-Bold", shape=box, fontsize=16, margin="0.30,0.18", penwidth=1.6];
+  edge [fontsize=14];
+
+  Decoder [label="TransformerDecoder (FDR)\nhidden_dim, num_layers, eval_idx, layer_scale"];
+
+  Inputs [label="Inputs\n- target (queries)\n- ref_points_unact\n- memory\n- spatial_shapes\n- bbox_head, score_head\n- query_pos_head\n- pre_bbox_head, integral, up, reg_scale"];
+
+  value_op [label="value_op()\n-preprocess values for MSDeformableAttention\n-interpolate/split by spatial_shapes"];
+  layers [label="layers: ModuleList of DecoderLayer\n(each: SelfAttn -> MSDeformableAttention -> Gate -> FFN)"];
+  lqe [label="LQE layers\n(Location Quality Estimator)"];
+  integral [label="Integral layer\n(distribution -> offset)"];
+  pre_head [label="pre_bbox_head\n(initial bbox prediction)"];
+
+  Loop [label="for each layer i:\n- compute query_pos_embed\n- maybe scale/interpolate\n- layer update (output)\n- predict pre_bboxes on i==0\n- pred_corners = bbox_head[i](output + detach)\n- inter_ref_bbox = distance2bbox(...)
+- append outputs if training or i==eval_idx"];
+
+  Outputs [label="Outputs\n- torch.stack(dec_out_bboxes)\n- torch.stack(dec_out_logits)\n- (dec_out_pred_corners, dec_out_refs, pre_bboxes, pre_scores)"];
+
+  Decoder -> Inputs;
+  Inputs -> value_op;
+  value_op -> layers;
+  layers -> Loop;
+  Loop -> lqe [style=dashed];
+  Loop -> integral [style=dashed];
+  Loop -> pre_head [style=dashed];
+  Loop -> Outputs;
+
+  subgraph cluster_decoderLayer {
+    label="DecoderLayer (per-layer)";
+    node [shape=box];
+    SelfAttn [label="Self-Attention\n(Multihead)"];
+    MSDeform [label="MSDeformableAttention\n(sampling_offsets, attention_weights, value_proj)"];
+    GateNode [label="Gate (gating fusion)"];
+    FFN [label="FFN (linear->act->linear)"];
+    SelfAttn -> MSDeform -> GateNode -> FFN;
+  }
+
+  layers -> SelfAttn [ltail=cluster_decoderLayer];
+}

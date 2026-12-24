@@ -1,0 +1,24 @@
+{
+  "run_id": "v2_coordatt_only_seed0",
+  "status": "done",
+  "started_at": "2026-12-19T03:15:12",
+  "finished_at": "2026-12-19T06:58:18",
+  "git_commit": "790972dfce1960f89f62cdfb8e33d80c881fc965",
+  "git_dirty": true,
+  "config": "DEIM-main/configs/paper_v2/v2_coordatt_only_seed0.yml",
+  "overrides": [],
+  "seed": 0,
+  "output_dir": "outputs/paper_v2/v2_coordatt_only_seed0",
+  "command": [
+    "/home/wxb/apps/anaconda3/envs/mambavision/bin/python3",
+    "DEIM-main/train.py",
+    "-c",
+    "DEIM-main/configs/paper_v2/v2_coordatt_only_seed0.yml",
+    "--output-dir",
+    "outputs/paper_v2/v2_coordatt_only_seed0",
+    "--seed",
+    "0"
+  ],
+  "notes": "C1 CoordAtt-only on top of DCCA+MAL; compare C0=v2_dcca_mal_seed0, C3=v2_full_seed0",
+  "return_code": 0
+}

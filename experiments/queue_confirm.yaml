@@ -1,0 +1,48 @@
+# Phase B confirmation queue (2026-12-22):
+# 1) AttnRes noCoordAtt seeds 1/2 (vs C0 / old C2)
+# 2) MAL gamma=0.5 seeds 1/2 and gamma=2.0 seeds 1/2 (confirm best gamma)
+# 3) DCCA ratio=0.30 seeds 1/2 (confirm ratio sensitivity; seed0 = r03 retry done)
+# All configs: paper_v2, clean_split_v2, pretrained=False, explicit freeze block, 150 epochs.
+defaults:
+  seed: 0
+runs:
+  - id: v2_dhf_attnres_nocoordatt_seed1
+    config: DEIM-main/configs/paper_v2/v2_dhf_attnres_nocoordatt_seed1.yml
+    output_dir: outputs/paper_v2/v2_dhf_attnres_nocoordatt_seed1
+    seed: 1
+    notes: "AttnRes DHF-v2 noCoordAtt seed1 confirmation"
+  - id: v2_dhf_attnres_nocoordatt_seed2
+    config: DEIM-main/configs/paper_v2/v2_dhf_attnres_nocoordatt_seed2.yml
+    output_dir: outputs/paper_v2/v2_dhf_attnres_nocoordatt_seed2
+    seed: 2
+    notes: "AttnRes DHF-v2 noCoordAtt seed2 confirmation"
+  - id: v2_mal_g05_seed1
+    config: DEIM-main/configs/paper_v2/v2_mal_g05_seed1.yml
+    output_dir: outputs/paper_v2/v2_mal_g05_seed1
+    seed: 1
+    notes: "MAL-only gamma=0.5 seed1 confirmation"
+  - id: v2_mal_g05_seed2
+    config: DEIM-main/configs/paper_v2/v2_mal_g05_seed2.yml
+    output_dir: outputs/paper_v2/v2_mal_g05_seed2
+    seed: 2
+    notes: "MAL-only gamma=0.5 seed2 confirmation"
+  - id: v2_mal_seed1
+    config: DEIM-main/configs/paper_v2/v2_mal_seed1.yml
+    output_dir: outputs/paper_v2/v2_mal_seed1
+    seed: 1
+    notes: "MAL-only gamma=2.0 seed1 confirmation"
+  - id: v2_mal_seed2
+    config: DEIM-main/configs/paper_v2/v2_mal_seed2.yml
+    output_dir: outputs/paper_v2/v2_mal_seed2
+    seed: 2
+    notes: "MAL-only gamma=2.0 seed2 confirmation"
+  - id: v2_dcca_r03_seed1
+    config: DEIM-main/configs/paper_v2/v2_dcca_r03_seed1.yml
+    output_dir: outputs/paper_v2/v2_dcca_r03_seed1
+    seed: 1
+    notes: "DCCA-only ratio=(0.30,0.30) seed1 confirmation"
+  - id: v2_dcca_r03_seed2
+    config: DEIM-main/configs/paper_v2/v2_dcca_r03_seed2.yml
+    output_dir: outputs/paper_v2/v2_dcca_r03_seed2
+    seed: 2
+    notes: "DCCA-only ratio=(0.30,0.30) seed2 confirmation"

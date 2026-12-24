@@ -1,0 +1,24 @@
+{
+  "run_id": "v2_dhf_attnres_nocoordatt_seed1",
+  "status": "done",
+  "started_at": "2026-12-22T22:35:17",
+  "finished_at": "2026-12-23T04:24:50",
+  "git_commit": "55aac8f735e6d4037f619bbaa4fd418070c7b8c1",
+  "git_dirty": false,
+  "config": "DEIM-main/configs/paper_v2/v2_dhf_attnres_nocoordatt_seed1.yml",
+  "overrides": [],
+  "seed": 1,
+  "output_dir": "outputs/paper_v2/v2_dhf_attnres_nocoordatt_seed1",
+  "command": [
+    "/home/wxb/apps/anaconda3/envs/mambavision/bin/python3",
+    "DEIM-main/train.py",
+    "-c",
+    "DEIM-main/configs/paper_v2/v2_dhf_attnres_nocoordatt_seed1.yml",
+    "--output-dir",
+    "outputs/paper_v2/v2_dhf_attnres_nocoordatt_seed1",
+    "--seed",
+    "1"
+  ],
+  "notes": "AttnRes DHF-v2 noCoordAtt seed1 confirmation",
+  "return_code": 0
+}

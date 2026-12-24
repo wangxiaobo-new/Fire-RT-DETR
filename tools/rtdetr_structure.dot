@@ -1,0 +1,40 @@
+digraph RTDETR {
+  /* Use top-to-bottom layout to reduce extreme width */
+  rankdir=TB;
+  /* Prefer larger canvas and force aspect fill to control long/short ratio */
+  size="8,12";
+  ratio=fill;
+  dpi=200;
+  /* increase separations so nodes stack more compactly vertically */
+  nodesep=0.9;
+  ranksep=1.2;
+  node [fontname="Helvetica-Bold", shape=box, fontsize=16, margin="0.30,0.18", penwidth=1.6];
+  edge [fontsize=14];
+
+  RTDETR [label="RTDETRTransformerv2\nparams: num_queries, num_layers, hidden_dim, num_classes", shape=box];
+
+  input_proj [label="input_proj\n(conv+BN per scale)", shape=box];
+  encoder_input [label="_get_encoder_input\nproj_feats → flatten concat → memory (B,L,C)\nspatial_shapes", shape=box];
+  enc_output [label="enc_output\nLinear → LayerNorm", shape=box];
+  enc_heads [label="enc_score_head\nenc_bbox_head", shape=box];
+  select_topk [label="_select_topk\ntop-k queries", shape=box];
+
+  decoder [label="TransformerDecoder\n(num_layers)\nlayer: SelfAttn / MSDeformableAttention / FFN", shape=box];
+  dec_heads [label="dec_score_head (Class heads)\ndec_bbox_head (BBox MLPs)", shape=box];
+
+  anchors [label="_generate_anchors\nanchors, valid_mask", shape=box];
+  denoising [label="denoising (train only)\nget_contrastive_denoising_training_group", shape=box];
+
+  outputs [label="Outputs\npred_logits, pred_boxes\n(aux_outputs, enc_aux_outputs)", shape=box];
+
+  RTDETR -> input_proj -> encoder_input -> enc_output -> enc_heads -> select_topk -> decoder -> dec_heads -> outputs;
+  encoder_input -> anchors -> select_topk;
+  select_topk -> denoising -> decoder;
+  decoder -> outputs;
+
+  subgraph cluster_deformable {
+    label="MSDeformableAttention (in decoder layer)";
+    msa [label="MSDeformableAttention|sampling_offsets\nattention_weights\nvalue_proj\noutput_proj", shape=record];
+  }
+  decoder -> msa [style=dashed];
+}

@@ -1,0 +1,82 @@
+{
+  "tool": "tools/eval_unified.py",
+  "evaluated_at": "2026-12-22T22:19:32",
+  "split_role": "test (final one-shot evaluation of the val-selected checkpoint)",
+  "split": "test",
+  "inference_precision": "fp32",
+  "config": "DEIM-main/configs/paper_v2/v2_base_seed2.yml",
+  "checkpoint": {
+    "checkpoint_path": "/home/wxb/mamba-main/outputs/paper_v2/v2_base_seed2/best_stg1.pth",
+    "checkpoint_sha256": "fd2019314fbb81b7b9981e5931854128c12762f8c247a40bdc4d76de119c7336",
+    "checkpoint_keys": [
+      "criterion",
+      "date",
+      "ema",
+      "last_epoch",
+      "model",
+      "optimizer",
+      "postprocessor"
+    ],
+    "checkpoint_last_epoch": 43,
+    "checkpoint_date": "2026-12-20T11:13:17.026929",
+    "weights_source": "ema.module"
+  },
+  "dataset": {
+    "img_dir": "/home/wxb/mamba-main/VMamba/imagedata/clean_split_v2/test",
+    "ann_file": "/home/wxb/mamba-main/VMamba/imagedata/clean_split_v2/test/annotations_for_training.json",
+    "ann_sha256": "f9483a1717da06114e523c01b6edf9d8bdd1cb8671307b440aa9a513e0dbc39c",
+    "n_images": 74,
+    "n_instances": 87,
+    "n_negative_images": 11,
+    "n_predicted_images": 74,
+    "n_predictions": 22200
+  },
+  "coco_metrics": {
+    "AP": 0.2427376818871959,
+    "AP50": 0.5391434252582866,
+    "AP75": 0.20176583920270352,
+    "APs": 0.12473938918460908,
+    "APm": 0.1717128322875614,
+    "APl": 0.33051675236066497,
+    "AR1": 0.2666666666666667,
+    "AR10": 0.4241379310344827,
+    "AR100": 0.603448275862069,
+    "ARs": 0.525,
+    "ARm": 0.5323529411764706,
+    "ARl": 0.6711111111111111,
+    "AR50": 0.9540229885057471,
+    "AR50_maxDets1": 0.5057471264367817,
+    "AR50_maxDets10": 0.7816091954022989
+  },
+  "prf_at_conf": {
+    "rule": "per-image greedy matching, predictions sorted by score desc, best unmatched GT by IoU, match if IoU >= iou_threshold; precision=TP/(TP+FP), recall=TP/(TP+FN), F1=2PR/(P+R)",
+    "conf_threshold": 0.73,
+    "iou_threshold": 0.5,
+    "tp": 45,
+    "fp": 14,
+    "fn": 42,
+    "n_gt": 87,
+    "n_selected_preds": 59,
+    "precision": 0.7627118644067796,
+    "recall": 0.5172413793103449,
+    "f1": 0.6164383561643836
+  },
+  "best_f1": {
+    "rule": "same greedy matching; grid search over conf threshold in [0,1] with 201 points",
+    "iou_threshold": 0.5,
+    "tp": 51,
+    "fp": 24,
+    "fn": 36,
+    "n_gt": 87,
+    "n_selected_preds": 75,
+    "precision": 0.68,
+    "recall": 0.5862068965517241,
+    "f1": 0.6296296296296295,
+    "score_threshold": 0.595
+  },
+  "definitions": {
+    "coco_metrics": "pycocotools COCOeval bbox, 101-pt AP, maxDets=100; arrays in order [AP, AP50, AP75, APs, APm, APl, AR1, AR10, AR100, ARs, ARm, ARl]",
+    "AR50": "COCOeval with iouThrs=[0.5], maxDets=100 -> stats[8] (Average Recall at IoU=0.50)"
+  },
+  "notes": "post-train eval for v2_base_seed2; best_stg1 (pre-final-stage best)"
+}

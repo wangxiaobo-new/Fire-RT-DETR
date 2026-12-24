@@ -1,0 +1,24 @@
+{
+  "run_id": "v2_full_seed2",
+  "status": "done",
+  "started_at": "2026-12-20T16:58:10",
+  "finished_at": "2026-12-20T20:40:04",
+  "git_commit": "5826523f8bc0fc0b8abac90f38dee4f621da3dc7",
+  "git_dirty": true,
+  "config": "DEIM-main/configs/paper_v2/v2_full_seed2.yml",
+  "overrides": [],
+  "seed": 2,
+  "output_dir": "outputs/paper_v2/v2_full_seed2",
+  "command": [
+    "/home/wxb/apps/anaconda3/envs/mambavision/bin/python3",
+    "DEIM-main/train.py",
+    "-c",
+    "DEIM-main/configs/paper_v2/v2_full_seed2.yml",
+    "--output-dir",
+    "outputs/paper_v2/v2_full_seed2",
+    "--seed",
+    "2"
+  ],
+  "notes": "M7 full seed2",
+  "return_code": 0
+}

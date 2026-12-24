@@ -1,0 +1,24 @@
+# 实验队列模板：复制为 experiments/queue.yaml 后修改。
+# 注意：每个 run 应指向一份独特、版本化的配置文件（不要修改已跑过的配置）。
+# 这里只做示例，--dry-run 不会启动训练。
+
+defaults:
+  # 公共配置（可被单个 run 覆盖）
+  config: DEIM-main/configs/deim_rtdetrv2/deim_r50vd_coordatt_exitfuse_stage4_MAL.yml
+  overrides: []
+  seed: 0
+
+runs:
+  - id: example_full_mal_seed0
+    # config: DEIM-main/configs/paper_v2/v2_full_seed0.yml
+    output_dir: outputs/paper_v2/example_full_mal_seed0
+    overrides:
+      - epoches=150
+    notes: "示例：完整模型（请替换成版本化配置路径）"
+
+  - id: example_freeze_backbone
+    # config: DEIM-main/configs/paper_v2/v2_full_frozen_backbone_seed0.yml
+    output_dir: outputs/paper_v2/example_freeze_backbone
+    overrides:
+      - epoches=150
+    notes: "示例：冻结 backbone 的快速实验（freeze 配置写在 config 里）"
