@@ -1,4 +1,8 @@
-# [AI2-INDEPENDENT-REVIEW] C3 框监督区域反馈 / SCI 候选试验
+# AI2 暂停：以下仅为历史设计，勿训练或重新生成队列
+
+改看 [AI2 修订交接](https://github.com/wangxiaobo-new/Fire-RT-DETR/blob/02782d9/AI2_RECALL.md)。A 已有对应重试结果，旧 PRF 未计负图。B/C/D/E/M 均暂停。
+
+## [AI2-INDEPENDENT-REVIEW] C3 框监督区域反馈 / SCI 候选试验
 
 来源：外部设计 v1 提出 C3 残差门控及 A–E；AI2 独立审阅、工程适配、M 对照和验证流程。基于 `experiment/validation-audit@1d9e272`，不依赖 DHF 分支。状态：算子检查及队列预演；未训练，效果未知。不要挂进现有队列自动执行。仅 SCI 主线验证，不为衍生稿另开训练。
 

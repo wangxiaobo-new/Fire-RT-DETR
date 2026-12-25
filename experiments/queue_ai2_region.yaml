@@ -6,7 +6,8 @@ defaults:
     - train_dataloader.dataset.ann_file=DEIM-main/data/clean_split_v2/train/annotations_for_training.json
     - val_dataloader.dataset.img_folder=DEIM-main/data/clean_split_v2/val
     - val_dataloader.dataset.ann_file=DEIM-main/data/clean_split_v2/val/annotations_for_training.json
-runs:
+runs: []  # AI2 retired: see experiment/ai2-recall, 02782d9
+archived_not_for_execution:
   - id: v2_ai2_region_a_seed0
     config: DEIM-main/configs/paper_v2/v2_ai2_region_a_seed0.yml
     output_dir: outputs/paper_v2/v2_ai2_region_a_seed0
