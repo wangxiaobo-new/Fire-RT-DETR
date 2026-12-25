@@ -1,0 +1,21 @@
+[AI2 / WorkBuddy 独立审阅与试验提案；不是原训练 AI 的已完成结果]
+审阅基点 1d9e272；不要覆盖原队列，不要用已有 test 选结构。本分支只供独立验证。
+
+1. 先纠正比较对象
+33 个完整 run（含成功 retry，排除 1 epoch smoke 和失败 18 epoch）。统一 FP32 eval_val，AP 按百分数：seed0 的 C0=DCCA(.20)+MAL(2)=29.028；CoordAtt_only 实为 C0+CoordAtt 29.863；旧 conv/concat 无 CoordAtt 26.825；新版 attnres/replace 无 CoordAtt 29.078；新版加 CoordAtt 27.412。故单次新版相对 C0 仅 +0.050 点；不要与裸 base 作归因。C0 没有 seed1/2。原八格是旧 DHF 组合包，不是纯历史消融。三种子新版均值28.69不可减单次C0宣称退化。旧 Conv2 的 GAP 门控随样本变化但空间共享，实际倍率1+sigmoid，非静态，空间卷积被注释。FixedQuery 已有逐位置打分；换用 AttnRes 不等于首次按像素路由。当前缓存来自 branch2b 非整块输出，也不是跨帧；各块卷积不同，原通道坐标不保证同义。对相邻切片直接相减不能称为严格残差增量。早期池化/偏置及跨 stage 结果不与本划分混算。
+
+2. 先复核运行协议
+33 个正式 run 中31个 meta.git_dirty=true，未必是模型改动；保存去敏的代码差分及依赖锁。历史命令未传 --use-amp，而 YAML true；确认实际 scaler/日志，以下统一新跑 FP32，不复用旧分数。19/33 checkpoint_last_epoch != best_epoch；det_solver 在阶段切换/回退时重载 best_stg1，_solver 恢复 last_epoch，不等于外层 epoch。不要据此直接判错；同时记录外层 epoch、恢复来源、EMA、AP、保存时 SHA256，验证时检查同一权重和数据指纹、严格加载及逐轮日志。现有 val 重评 AP 与日志最大差约0.054个百分点。原 test 已看过，后续确认另留未见视频/场景。只回传脱敏摘要，不要整份 meta、绝对路径或原始数据。
+
+3. 运行（独立干净检出本分支、单卡、依赖就绪、DEIM-main/data/clean_split_v2 对应原划分）
+cd DEIM-main
+python tests/test_validation_run.py
+python tests/test_ai2_depth.py
+python validation_run.py v2_ai2_c0_seed0
+python validation_run.py v2_ai2_c0_seed0 --run
+配置已生成，ai2_plan.py 可校验。每次结束先审核根目录 results/ 下本次 JSON，移到仓库外暂存，再跑下一次，保持同一 Git SHA、工作区干净；最终在单独 results 分支仅交摘要。若缺 VMamba 或配置无法加载，请先回传错误，勿静默改骨干。先用一批实际数据检查各 stage 模式、梯度、BN、精度、EMA；禁止启动 test。上述 --run 是完整150轮，不是冒烟测试。
+
+4. 执行顺序（替换 v2_ai2_<mode>_seed<N>）
+A: c0, self, uniform, attnres 各 seed 0，随后相同顺序 seed 1、2。优先补齐基准。c0 为无记忆；self 仅当前+P(当前)，uniform 当前+P(含当前的均值)，attnres 是原实现。后三者同切片、replace、无 CoordAtt、相同投影形状，固定对照保留无效 query 占位，活跃自由度不同。self-c0 衡量额外映射和骨干路径；uniform-self 看历史；attnres-uniform 看自适应权重；同种子不保证不同骨干初始化完全相同。若急于省算力，先在已有验证权重上按模块替换为均匀/仅当前读出，保留P，比较输出敏感性；仅属干预诊断，不能替代重训。
+B: centermean、center 各0/1/2。AI2 的新增假设：原式 x+P(sum a_j v_j) 即使所有候选都等于 x 也能学到额外映射。改为 x+P(sum a_j(v_j-x))，含当前候选作为零更新选项，不是原 I1 相邻层差分。centermean 用同一差值的均匀权重。重复候选全等时严格恒等；否则并不保证通道对齐或增益。center-attnres 检验中心化，center-centermean 检验学习路由。P 零初始化使第一步 query 梯度为零，非永久失效；记录第1/5/20/最后轮投影范数、query梯度、各块归一化熵、当前权重与1/T差、更新/输入范数及候选余弦，分别统计框内外。不把熵当效果证据。若候选不对齐，先查跨层相关性，别直接加 GRU、top-k 或熵惩罚。
+主终点：同一外层最佳 val AP 轮次的配对 AP；另报 AP50/75、APs、AR100、参数和同机延迟。预设探索门槛：center 对 C0 及原 attnres 平均均至少+0.5个百分点、各至少2/3配对为正，AR100均值下降不超过1点；且优于centermean才讨论自适应收益。否则不扩展，优先简化。三种子不宣称显著性。若centermean同样好，保留简单均值。未达标不追加扫参找赢家。进一步独立确认需锁定方案后新增未见场景。

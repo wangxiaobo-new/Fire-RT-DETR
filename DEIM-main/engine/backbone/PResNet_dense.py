@@ -1307,6 +1307,9 @@ class DenseBlocks(nn.Module):
                     mem_channels=self.memory_allocator.memory_channels,
                     num_blocks=i + 1,
                 )
+            elif fusion_mode.startswith('ai2_'):
+                from .ai2_depth import AI2Depth
+                fusion = AI2Depth(self.memory_allocator.memory_channels, i + 1, fusion_mode[4:])
             elif fusion_mode in ('attnres', 'attn_res', 'depth_attn'):
                 fusion = AttnResHistoryFusion(
                     mem_channels=self.memory_allocator.memory_channels,
