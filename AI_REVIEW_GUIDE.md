@@ -67,3 +67,19 @@
   从完整研究工作区导入的研究/审计/结果资料。
 - 本地运行所需大文件（数据、VMamba/mamba_ssm 依赖、输出）未提交；如需运行验证，
   请在 `DEIM-main/data/clean_split_v2` 放置数据集并安装依赖。
+
+## 5. 审阅反馈的提交方式（给另一个 AI）
+
+请把新的改进措施/意见追加到本仓库的 **`review/AI_REVIEW_FEEDBACK.md`**（可在 `review/` 下新增其他
+markdown 文件），并提交/推送到 `experiment/validation-audit` 分支；也可以直接修改
+`idea-stage/IDEA_REPORT.md`、`revision/` 等研究文档。主工作区的 agent 会在**每次实验前**运行
+`pipeline/pre_experiment_pull.sh` 拉取并检查这些新 commit 与新意见，据此调整下一步实验。
+反馈文件格式建议：
+
+```
+## YYYY-MM-DD / 审阅对象
+- 结论/质疑：
+- 建议的改进措施：
+- 需要补的实验/对照：
+- 优先级：P0/P1/P2
+```

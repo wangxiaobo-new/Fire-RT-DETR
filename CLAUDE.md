@@ -99,6 +99,23 @@ column -s, -t experiments/registry.csv | less -S
 
 安装说明：修改技能后需重启 Claude Code 会话才会刷新 skill 列表。
 
+## 远端评审反馈（GitHub，主要 AI 审阅渠道）
+
+- 审阅仓库：`https://github.com/wangxiaobo-new/Fire-RT-DETR`，分支 `experiment/validation-audit`
+  （本地便携镜像 `/home/wxb/Fire-RT-DETR`；研究主工作区仍是 `/home/wxb/mamba-main`）。
+- 另一个 AI 的改进措施/意见写在仓库 `review/AI_REVIEW_FEEDBACK.md`（或 `review/` 下文件）；
+  local 镜像在 `revision/github_review/`。
+- **每次开始任何新实验前必须运行**（`pipeline/run_queue.py` 启动时也会自动调用）：
+  ```bash
+  bash pipeline/pre_experiment_pull.sh
+  ```
+  查看是否有新 review commit / 新意见；有则先据此调整实验设计/配置/优先级，再开新实验。
+- 工作完成后提交到本地 `main`：old workspace 的 post-commit hook 会自动把已提交内容同步到
+  `/home/wxb/Fire-RT-DETR` 并推送 GitHub；另有 tmux `github_autopush` 每 2 分钟兜底。
+- GitHub 推送认证：repo-local credential helper 读取 `/root/.github_token`（或环境变量
+  `GH_TOKEN`/`GITHUB_TOKEN`）；token 需有该仓库写权限。
+- 本地 ARIS reviewer（`/auto-review-loop` 等）作为辅助；GitHub 上另一个 AI 的审阅意见优先。
+
 ## 返修工作区约定
 
 - `revision/REVISION_PLAN.md`：所有审稿意见 → 动作 → 状态 → 证据链接的总表；

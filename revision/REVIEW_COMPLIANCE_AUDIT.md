@@ -97,3 +97,15 @@
 5. 流程合规：所有新实验仅通过 `paper_v2/` 配置 + `experiments/queue*.yaml` + `pipeline/run_queue.py` 提交并进 registry；test 只在最终评估；旧配置/旧输出不修改；本地提交可追溯（远端 Forgejo 当前 DNS 不可解析/直连 IP 502，3+ commits 待恢复后推送）。
 
 > 结论：**实验/评估核心链条已按返修流程推进约七成，但"满足审稿要求"还不能判定为完成** —— 31 条中仅 3 条在证据层面满足、19 条部分满足、9 条未满足；且新实验暴露的结论与原稿相反，下一阶段必须完成统一评估、补足多 seed/成本/对比/误检分析，并系统改写论文与回复信。
+
+---
+
+## 2026-12-25 更新（确认实验 + Phase C 初步产物）
+
+- **B2/DCCA ratio (R1-6/R3-3)**：r=0.10/0.20/0.30 单/3-seed 已完成（r=0.30 val 0.2996±0.0073 / test 0.2777±0.0196；r=0.20 val 0.2856±0.0169 / test 0.2754±0.0126）；test 上两者接近，仍需在稿件中如实给出 val/test 与多 seed，不能只报 val；公式/图 6/正文仍未改（仍为部分满足）。
+- **B3/MAL gamma (R1-7/R3-4)**：γ=0.5 vs 2.0 均已 3 seeds；val 上 γ=0.5 更高（0.2935±0.0023 vs 0.2799±0.0114），test 上 γ=2.0 略高（0.2639±0.0133 vs 0.2589±0.0122）；梯度推导与稿件口径统一仍待做（部分满足）。
+- **B4/R1-8/R3-6 速度与复杂度**：`tools/benchmark_speed.py` + `revision/benchmark_speed_fp32.json`（及 fp16）完成统一 512×512/batch1/FP32+AMP/50 warmup+200 timed 协议（含 Params/FLOPs/显存/FPS 与协议元数据）；论文表/FPS 单位替换与权衡讨论待写（部分满足）。
+- **B6/R1-11 误检分析**：`tools/analysis/clean_test_report.py` + `revision/clean_test_report.md/json` 完成在 clean test 预测上的显式阈值/匹配规则 FP 分解（背景/重复/定位）与 top FP 示例；困难负样本（车灯/强光/电弧/反射/蒸汽）人工分类示例仍待补（部分满足）。
+- **B7/R2-8 尺寸分析**：GT 512×512 面积统计与 APs/APm/APl、ARs/ARm/ARl 已有（clean_test_report）；COCO 绝对面积 bucket small=8/medium=34/large=45，与旧稿“小目标主导”结论冲突，需按相对/绝对两种定义改写图 7 与小目标结论（部分满足）。
+- **AttnRes 版 DHF**：3-seed val 0.2869±0.0092 / test 0.2519±0.0212，无稳定净收益；结构审计见 `revision/ATTNRES_DESIGN_AUDIT.md`。该方向暂不进入论文主贡献，优先完成既有评估/文稿修订。
+- 状态更新后总体：满足 3、部分满足 19、未满足 9 未改变（实验数据/初步分析补强了 B2/B3/B4/B6/B7，但稿件级任务尚未完成）。

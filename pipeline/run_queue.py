@@ -249,8 +249,21 @@ def run_one(run_cfg: Dict[str, Any], args: argparse.Namespace, registry_rows: Di
     print(f'[{status}] {run_id}: result -> {result_path.relative_to(REPO_ROOT)}')
 
 
+def pull_review_feedback_before_experiment() -> None:
+    """Pull GitHub review feedback before launching any (non dry-run) experiment."""
+    script = REPO_ROOT / 'pipeline' / 'pre_experiment_pull.sh'
+    if not script.exists():
+        return
+    try:
+        subprocess.run(['bash', str(script)], timeout=45, check=False)
+    except Exception as exc:  # never block training if review sync is unavailable
+        print(f'[warn] pre-experiment review pull failed: {exc}')
+
+
 def main() -> None:
     args = parse_args()
+    if not args.dry_run:
+        pull_review_feedback_before_experiment()
     queue_path = Path(args.queue)
     if not queue_path.is_absolute():
         queue_path = (REPO_ROOT / queue_path).resolve()

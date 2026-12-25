@@ -1,0 +1,2221 @@
+{
+  "gt_stats": {
+    "n_images": 74,
+    "n_instances": 87,
+    "n_negative_images": 11,
+    "negative_images": [
+      {
+        "image_id": 1,
+        "file_name": "fire_0_34.jpg"
+      },
+      {
+        "image_id": 52,
+        "file_name": "img_not_fire020.png"
+      },
+      {
+        "image_id": 53,
+        "file_name": "img_not_fire032.png"
+      },
+      {
+        "image_id": 54,
+        "file_name": "img_not_fire036.png"
+      },
+      {
+        "image_id": 55,
+        "file_name": "img_not_fire048.png"
+      },
+      {
+        "image_id": 56,
+        "file_name": "img_not_fire061.png"
+      },
+      {
+        "image_id": 57,
+        "file_name": "img_not_fire064.png"
+      },
+      {
+        "image_id": 58,
+        "file_name": "img_not_fire069.png"
+      },
+      {
+        "image_id": 59,
+        "file_name": "img_not_fire075.png"
+      },
+      {
+        "image_id": 60,
+        "file_name": "img_not_fire082.png"
+      },
+      {
+        "image_id": 61,
+        "file_name": "img_not_fire102.png"
+      }
+    ],
+    "bbox_area_px2": {
+      "count": 87,
+      "mean": 14320.15945270989,
+      "median": 9409.971820069204,
+      "p10": 1129.0695099093277,
+      "p25": 4032.274969680986,
+      "p75": 20031.448763595938,
+      "p90": 30262.531655547486,
+      "min": 501.8606058842975,
+      "max": 87657.9375
+    },
+    "bbox_wh_px": {
+      "width_mean": 112.90042490383014,
+      "width_median": 115.27485380116958,
+      "height_mean": 103.49799903481569,
+      "height_median": 87.04
+    },
+    "relative_area": {
+      "mean": 0.05462707310756641,
+      "median": 0.0358961937716263
+    },
+    "coco_size_buckets": {
+      "large": 45,
+      "medium": 34,
+      "small": 8
+    },
+    "definition": "COCO absolute area on original image: small<1024 px^2, medium<9216 px^2, large>=9216 px^2"
+  },
+  "runs": {
+    "v2_full_seed0": {
+      "eval_test": {
+        "AP": 0.2505951037386811,
+        "AP50": 0.5648320380248818,
+        "AP75": 0.20164857123173097,
+        "APs": 0.1285547037145133,
+        "APm": 0.1404176450975044,
+        "APl": 0.36601827825740196,
+        "AR1": 0.2827586206896552,
+        "AR10": 0.4367816091954023,
+        "AR100": 0.6057471264367816,
+        "ARs": 0.4875,
+        "ARm": 0.5,
+        "ARl": 0.7066666666666668,
+        "AR50": 0.9425287356321839,
+        "AR50_maxDets1": 0.5287356321839081,
+        "AR50_maxDets10": 0.7701149425287356
+      },
+      "best_f1": {
+        "rule": "same greedy matching; grid search over conf threshold in [0,1] with 201 points",
+        "iou_threshold": 0.5,
+        "tp": 56,
+        "fp": 29,
+        "fn": 31,
+        "n_gt": 87,
+        "n_selected_preds": 85,
+        "precision": 0.6588235294117647,
+        "recall": 0.6436781609195402,
+        "f1": 0.6511627906976745,
+        "score_threshold": 0.27
+      },
+      "error_breakdown": {
+        "conf_threshold": 0.27,
+        "iou_threshold": 0.5,
+        "iou_localization_lower": 0.3,
+        "matching_rule": "per-image greedy by score; TP if best unmatched GT IoU>=iou_thr; duplicate if best GT already matched; localization if iou_loc<=IoU<iou_thr; else background",
+        "counts": {
+          "FP_background": 21,
+          "TP": 56,
+          "FP_localization": 10,
+          "FP_duplicate": 2
+        },
+        "size_bucket_counts": {
+          "large": {
+            "FP_background": 9,
+            "TP": 38,
+            "FP_localization": 6,
+            "FP_duplicate": 1
+          },
+          "medium": {
+            "FP_background": 12,
+            "TP": 16,
+            "FP_localization": 4,
+            "FP_duplicate": 1
+          },
+          "small": {
+            "TP": 2
+          }
+        },
+        "top_fp_examples": [
+          {
+            "image_id": 40,
+            "file_name": "fire_small(95).jpg",
+            "error_type": "FP_background",
+            "score": 0.9064,
+            "bbox_xywh": [
+              210.01,
+              193.08,
+              225.88,
+              151.73
+            ],
+            "best_iou_with_gt": 0.0398,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 13,
+            "file_name": "fire_pic(118).jpg",
+            "error_type": "FP_background",
+            "score": 0.8971,
+            "bbox_xywh": [
+              175.46,
+              191.13,
+              156.36,
+              191.23
+            ],
+            "best_iou_with_gt": 0.2532,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 65,
+            "file_name": "JPEGImages_0_56.jpg",
+            "error_type": "FP_localization",
+            "score": 0.8949,
+            "bbox_xywh": [
+              207.57,
+              148.18,
+              229.99,
+              188.54
+            ],
+            "best_iou_with_gt": 0.4272,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 21,
+            "file_name": "fire_pic(212).jpg",
+            "error_type": "FP_background",
+            "score": 0.889,
+            "bbox_xywh": [
+              184.39,
+              205.21,
+              124.31,
+              118.29
+            ],
+            "best_iou_with_gt": 0.2788,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 11,
+            "file_name": "fire_img(74).jpg",
+            "error_type": "FP_localization",
+            "score": 0.8694,
+            "bbox_xywh": [
+              170.42,
+              326.49,
+              231.19,
+              129.23
+            ],
+            "best_iou_with_gt": 0.4206,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 1,
+            "file_name": "fire_0_34.jpg",
+            "error_type": "FP_background",
+            "score": 0.86,
+            "bbox_xywh": [
+              301.78,
+              64.2,
+              208.86,
+              137.01
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "large",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 62,
+            "file_name": "JPEGImages_0_29.jpg",
+            "error_type": "FP_background",
+            "score": 0.8577,
+            "bbox_xywh": [
+              229.87,
+              121.2,
+              213.49,
+              192.24
+            ],
+            "best_iou_with_gt": 0.1073,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 64,
+            "file_name": "JPEGImages_0_50.jpg",
+            "error_type": "FP_localization",
+            "score": 0.8536,
+            "bbox_xywh": [
+              9.89,
+              200.64,
+              165.88,
+              70.11
+            ],
+            "best_iou_with_gt": 0.4291,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 71,
+            "file_name": "JPEGImages_40.jpg",
+            "error_type": "FP_background",
+            "score": 0.8347,
+            "bbox_xywh": [
+              33.01,
+              82.83,
+              213.49,
+              243.28
+            ],
+            "best_iou_with_gt": 0.2271,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 35,
+            "file_name": "fire_small(51).jpg",
+            "error_type": "FP_background",
+            "score": 0.8311,
+            "bbox_xywh": [
+              111.5,
+              154.43,
+              52.88,
+              98.36
+            ],
+            "best_iou_with_gt": 0.1811,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 24,
+            "file_name": "fire_pic(63).jpg",
+            "error_type": "FP_localization",
+            "score": 0.8268,
+            "bbox_xywh": [
+              87.15,
+              189.36,
+              143.11,
+              112.01
+            ],
+            "best_iou_with_gt": 0.463,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 7,
+            "file_name": "fire_img(39).jpg",
+            "error_type": "FP_localization",
+            "score": 0.8251,
+            "bbox_xywh": [
+              290.7,
+              262.14,
+              49.03,
+              62.07
+            ],
+            "best_iou_with_gt": 0.3686,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 4,
+            "file_name": "fire_img(35).jpg",
+            "error_type": "FP_background",
+            "score": 0.8197,
+            "bbox_xywh": [
+              1.15,
+              362.24,
+              83.89,
+              30.31
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 62,
+            "file_name": "JPEGImages_0_29.jpg",
+            "error_type": "FP_localization",
+            "score": 0.8174,
+            "bbox_xywh": [
+              164.91,
+              234.26,
+              57.08,
+              47.52
+            ],
+            "best_iou_with_gt": 0.4384,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 74,
+            "file_name": "JPEGImages_your-room1.jpg",
+            "error_type": "FP_background",
+            "score": 0.8101,
+            "bbox_xywh": [
+              279.05,
+              362.09,
+              47.12,
+              47.51
+            ],
+            "best_iou_with_gt": 0.2206,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 40,
+            "file_name": "fire_small(95).jpg",
+            "error_type": "FP_duplicate",
+            "score": 0.8089,
+            "bbox_xywh": [
+              403.87,
+              290.85,
+              28.93,
+              41.36
+            ],
+            "best_iou_with_gt": 0.8767,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 60,
+            "file_name": "img_not_fire082.png",
+            "error_type": "FP_background",
+            "score": 0.8064,
+            "bbox_xywh": [
+              20.08,
+              207.84,
+              27.1,
+              74.51
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 68,
+            "file_name": "JPEGImages_1_78.jpg",
+            "error_type": "FP_localization",
+            "score": 0.8053,
+            "bbox_xywh": [
+              201.05,
+              174.27,
+              79.65,
+              181.05
+            ],
+            "best_iou_with_gt": 0.4839,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 16,
+            "file_name": "fire_pic(138).jpg",
+            "error_type": "FP_localization",
+            "score": 0.8013,
+            "bbox_xywh": [
+              334.63,
+              123.01,
+              129.2,
+              103.05
+            ],
+            "best_iou_with_gt": 0.3057,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 38,
+            "file_name": "fire_small(73).jpg",
+            "error_type": "FP_background",
+            "score": 0.7943,
+            "bbox_xywh": [
+              347.85,
+              231.09,
+              63.17,
+              59.33
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 24,
+            "file_name": "fire_pic(63).jpg",
+            "error_type": "FP_background",
+            "score": 0.7669,
+            "bbox_xywh": [
+              255.03,
+              240.7,
+              54.84,
+              45.12
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 24,
+            "file_name": "fire_pic(63).jpg",
+            "error_type": "FP_background",
+            "score": 0.7047,
+            "bbox_xywh": [
+              330.25,
+              234.23,
+              48.12,
+              54.27
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 63,
+            "file_name": "JPEGImages_0_46.jpg",
+            "error_type": "FP_localization",
+            "score": 0.6624,
+            "bbox_xywh": [
+              155.91,
+              273.99,
+              83.61,
+              81.56
+            ],
+            "best_iou_with_gt": 0.3225,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 22,
+            "file_name": "fire_pic(35).jpg",
+            "error_type": "FP_background",
+            "score": 0.5972,
+            "bbox_xywh": [
+              11.23,
+              205.37,
+              176.51,
+              138.89
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 55,
+            "file_name": "img_not_fire048.png",
+            "error_type": "FP_background",
+            "score": 0.5174,
+            "bbox_xywh": [
+              253.95,
+              256.81,
+              43.68,
+              41.76
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 42,
+            "file_name": "img_fire050.png",
+            "error_type": "FP_background",
+            "score": 0.5043,
+            "bbox_xywh": [
+              304.3,
+              277.07,
+              44.22,
+              81.53
+            ],
+            "best_iou_with_gt": 0.0304,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 28,
+            "file_name": "fire_pic(92).jpg",
+            "error_type": "FP_background",
+            "score": 0.489,
+            "bbox_xywh": [
+              200.29,
+              282.39,
+              80.63,
+              41.93
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 63,
+            "file_name": "JPEGImages_0_46.jpg",
+            "error_type": "FP_localization",
+            "score": 0.4617,
+            "bbox_xywh": [
+              151.49,
+              273.39,
+              108.56,
+              84.35
+            ],
+            "best_iou_with_gt": 0.4148,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 24,
+            "file_name": "fire_pic(63).jpg",
+            "error_type": "FP_background",
+            "score": 0.448,
+            "bbox_xywh": [
+              88.98,
+              190.68,
+              225.43,
+              112.84
+            ],
+            "best_iou_with_gt": 0.2918,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 54,
+            "file_name": "img_not_fire036.png",
+            "error_type": "FP_background",
+            "score": 0.4449,
+            "bbox_xywh": [
+              38.35,
+              171.65,
+              127.34,
+              84.35
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "large",
+            "image_has_gt": false
+          }
+        ]
+      }
+    },
+    "v2_dcca_seed0": {
+      "eval_test": {
+        "AP": 0.2831419552535503,
+        "AP50": 0.6015207962394709,
+        "AP75": 0.26356566812531923,
+        "APs": 0.09587609726775571,
+        "APm": 0.15034689626944966,
+        "APl": 0.4149836204422973,
+        "AR1": 0.2735632183908046,
+        "AR10": 0.45517241379310347,
+        "AR100": 0.6218390804597701,
+        "ARs": 0.5625,
+        "ARm": 0.5794117647058823,
+        "ARl": 0.6644444444444445,
+        "AR50": 0.9770114942528736,
+        "AR50_maxDets1": 0.5057471264367817,
+        "AR50_maxDets10": 0.8045977011494253
+      },
+      "best_f1": {
+        "rule": "same greedy matching; grid search over conf threshold in [0,1] with 201 points",
+        "iou_threshold": 0.5,
+        "tp": 50,
+        "fp": 17,
+        "fn": 37,
+        "n_gt": 87,
+        "n_selected_preds": 67,
+        "precision": 0.746268656716418,
+        "recall": 0.5747126436781609,
+        "f1": 0.6493506493506493,
+        "score_threshold": 0.675
+      },
+      "error_breakdown": {
+        "conf_threshold": 0.675,
+        "iou_threshold": 0.5,
+        "iou_localization_lower": 0.3,
+        "matching_rule": "per-image greedy by score; TP if best unmatched GT IoU>=iou_thr; duplicate if best GT already matched; localization if iou_loc<=IoU<iou_thr; else background",
+        "counts": {
+          "FP_background": 17,
+          "TP": 50,
+          "FP_localization": 4,
+          "FP_duplicate": 1
+        },
+        "size_bucket_counts": {
+          "large": {
+            "FP_background": 8,
+            "TP": 38,
+            "FP_localization": 3
+          },
+          "medium": {
+            "FP_background": 9,
+            "FP_localization": 1,
+            "TP": 11,
+            "FP_duplicate": 1
+          },
+          "small": {
+            "TP": 1
+          }
+        },
+        "top_fp_examples": [
+          {
+            "image_id": 13,
+            "file_name": "fire_pic(118).jpg",
+            "error_type": "FP_background",
+            "score": 0.8995,
+            "bbox_xywh": [
+              174.92,
+              184.79,
+              156.79,
+              195.16
+            ],
+            "best_iou_with_gt": 0.2474,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 21,
+            "file_name": "fire_pic(212).jpg",
+            "error_type": "FP_background",
+            "score": 0.8874,
+            "bbox_xywh": [
+              178.09,
+              202.89,
+              135.57,
+              116.4
+            ],
+            "best_iou_with_gt": 0.2598,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 24,
+            "file_name": "fire_pic(63).jpg",
+            "error_type": "FP_localization",
+            "score": 0.8619,
+            "bbox_xywh": [
+              81.82,
+              183.01,
+              161.14,
+              116.37
+            ],
+            "best_iou_with_gt": 0.3958,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 40,
+            "file_name": "fire_small(95).jpg",
+            "error_type": "FP_background",
+            "score": 0.8612,
+            "bbox_xywh": [
+              212.74,
+              188.66,
+              222.42,
+              157.58
+            ],
+            "best_iou_with_gt": 0.0389,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 7,
+            "file_name": "fire_img(39).jpg",
+            "error_type": "FP_localization",
+            "score": 0.8582,
+            "bbox_xywh": [
+              286.67,
+              260.18,
+              52.6,
+              65.38
+            ],
+            "best_iou_with_gt": 0.4045,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 16,
+            "file_name": "fire_pic(138).jpg",
+            "error_type": "FP_background",
+            "score": 0.8499,
+            "bbox_xywh": [
+              334.15,
+              119.62,
+              123.95,
+              106.5
+            ],
+            "best_iou_with_gt": 0.2773,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 74,
+            "file_name": "JPEGImages_your-room1.jpg",
+            "error_type": "FP_background",
+            "score": 0.8106,
+            "bbox_xywh": [
+              279.48,
+              366.14,
+              43.84,
+              42.65
+            ],
+            "best_iou_with_gt": 0.1857,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 71,
+            "file_name": "JPEGImages_40.jpg",
+            "error_type": "FP_localization",
+            "score": 0.8013,
+            "bbox_xywh": [
+              53.31,
+              140.97,
+              197.94,
+              190.2
+            ],
+            "best_iou_with_gt": 0.3133,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 60,
+            "file_name": "img_not_fire082.png",
+            "error_type": "FP_background",
+            "score": 0.7764,
+            "bbox_xywh": [
+              20.79,
+              204.87,
+              24.65,
+              78.8
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 37,
+            "file_name": "fire_small(64).jpg",
+            "error_type": "FP_background",
+            "score": 0.7691,
+            "bbox_xywh": [
+              96.19,
+              79.55,
+              45.25,
+              53.48
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 59,
+            "file_name": "img_not_fire075.png",
+            "error_type": "FP_background",
+            "score": 0.7545,
+            "bbox_xywh": [
+              309.0,
+              163.71,
+              100.91,
+              96.02
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "large",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 54,
+            "file_name": "img_not_fire036.png",
+            "error_type": "FP_background",
+            "score": 0.7478,
+            "bbox_xywh": [
+              158.73,
+              68.71,
+              163.49,
+              107.76
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "large",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 24,
+            "file_name": "fire_pic(63).jpg",
+            "error_type": "FP_background",
+            "score": 0.7407,
+            "bbox_xywh": [
+              251.95,
+              237.07,
+              59.51,
+              50.73
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 38,
+            "file_name": "fire_small(73).jpg",
+            "error_type": "FP_background",
+            "score": 0.7338,
+            "bbox_xywh": [
+              347.44,
+              224.91,
+              64.74,
+              66.25
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 36,
+            "file_name": "fire_small(52).jpg",
+            "error_type": "FP_duplicate",
+            "score": 0.7208,
+            "bbox_xywh": [
+              168.9,
+              120.61,
+              29.36,
+              48.52
+            ],
+            "best_iou_with_gt": 0.696,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 4,
+            "file_name": "fire_img(35).jpg",
+            "error_type": "FP_background",
+            "score": 0.7132,
+            "bbox_xywh": [
+              4.25,
+              362.28,
+              79.25,
+              31.88
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 8,
+            "file_name": "fire_img(59).jpg",
+            "error_type": "FP_background",
+            "score": 0.7069,
+            "bbox_xywh": [
+              182.34,
+              273.37,
+              129.17,
+              81.58
+            ],
+            "best_iou_with_gt": 0.2822,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 35,
+            "file_name": "fire_small(51).jpg",
+            "error_type": "FP_background",
+            "score": 0.7029,
+            "bbox_xywh": [
+              108.96,
+              152.72,
+              51.09,
+              100.03
+            ],
+            "best_iou_with_gt": 0.1928,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 51,
+            "file_name": "img_fire117.png",
+            "error_type": "FP_background",
+            "score": 0.693,
+            "bbox_xywh": [
+              343.24,
+              324.14,
+              76.81,
+              37.1
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 1,
+            "file_name": "fire_0_34.jpg",
+            "error_type": "FP_background",
+            "score": 0.6885,
+            "bbox_xywh": [
+              313.75,
+              61.38,
+              183.79,
+              141.45
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "large",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 53,
+            "file_name": "img_not_fire032.png",
+            "error_type": "FP_background",
+            "score": 0.6822,
+            "bbox_xywh": [
+              202.44,
+              71.76,
+              51.61,
+              45.42
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 69,
+            "file_name": "JPEGImages_1_79.jpg",
+            "error_type": "FP_localization",
+            "score": 0.6753,
+            "bbox_xywh": [
+              201.18,
+              177.28,
+              79.62,
+              176.97
+            ],
+            "best_iou_with_gt": 0.3689,
+            "size_bucket": "large",
+            "image_has_gt": true
+          }
+        ]
+      }
+    },
+    "v2_dcca_r03_seed2": {
+      "eval_test": {
+        "AP": 0.298861237236128,
+        "AP50": 0.5920276167859652,
+        "AP75": 0.2672086142591909,
+        "APs": 0.15263978650324328,
+        "APm": 0.14771790922403435,
+        "APl": 0.44100886841097087,
+        "AR1": 0.2689655172413793,
+        "AR10": 0.48045977011494256,
+        "AR100": 0.6229885057471264,
+        "ARs": 0.55,
+        "ARm": 0.5176470588235293,
+        "ARl": 0.7155555555555555,
+        "AR50": 0.9540229885057471,
+        "AR50_maxDets1": 0.5057471264367817,
+        "AR50_maxDets10": 0.8275862068965517
+      },
+      "best_f1": {
+        "rule": "same greedy matching; grid search over conf threshold in [0,1] with 201 points",
+        "iou_threshold": 0.5,
+        "tp": 53,
+        "fp": 27,
+        "fn": 34,
+        "n_gt": 87,
+        "n_selected_preds": 80,
+        "precision": 0.6625,
+        "recall": 0.6091954022988506,
+        "f1": 0.6347305389221558,
+        "score_threshold": 0.55
+      },
+      "error_breakdown": {
+        "conf_threshold": 0.55,
+        "iou_threshold": 0.5,
+        "iou_localization_lower": 0.3,
+        "matching_rule": "per-image greedy by score; TP if best unmatched GT IoU>=iou_thr; duplicate if best GT already matched; localization if iou_loc<=IoU<iou_thr; else background",
+        "counts": {
+          "FP_background": 19,
+          "TP": 53,
+          "FP_localization": 14,
+          "FP_duplicate": 1
+        },
+        "size_bucket_counts": {
+          "large": {
+            "FP_background": 9,
+            "TP": 38,
+            "FP_localization": 8,
+            "FP_duplicate": 1
+          },
+          "medium": {
+            "FP_background": 9,
+            "TP": 13,
+            "FP_localization": 6
+          },
+          "small": {
+            "FP_background": 1,
+            "TP": 2
+          }
+        },
+        "top_fp_examples": [
+          {
+            "image_id": 21,
+            "file_name": "fire_pic(212).jpg",
+            "error_type": "FP_background",
+            "score": 0.8748,
+            "bbox_xywh": [
+              186.61,
+              208.47,
+              124.88,
+              113.11
+            ],
+            "best_iou_with_gt": 0.2902,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 40,
+            "file_name": "fire_small(95).jpg",
+            "error_type": "FP_background",
+            "score": 0.8542,
+            "bbox_xywh": [
+              209.05,
+              189.83,
+              246.51,
+              160.32
+            ],
+            "best_iou_with_gt": 0.0345,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 1,
+            "file_name": "fire_0_34.jpg",
+            "error_type": "FP_background",
+            "score": 0.8417,
+            "bbox_xywh": [
+              320.51,
+              69.16,
+              182.46,
+              126.97
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "large",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 13,
+            "file_name": "fire_pic(118).jpg",
+            "error_type": "FP_localization",
+            "score": 0.8321,
+            "bbox_xywh": [
+              175.02,
+              228.24,
+              156.33,
+              152.48
+            ],
+            "best_iou_with_gt": 0.3176,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 64,
+            "file_name": "JPEGImages_0_50.jpg",
+            "error_type": "FP_localization",
+            "score": 0.8298,
+            "bbox_xywh": [
+              14.99,
+              203.79,
+              155.8,
+              70.75
+            ],
+            "best_iou_with_gt": 0.4527,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 24,
+            "file_name": "fire_pic(63).jpg",
+            "error_type": "FP_background",
+            "score": 0.8296,
+            "bbox_xywh": [
+              254.2,
+              239.47,
+              56.35,
+              48.59
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 20,
+            "file_name": "fire_pic(206).jpg",
+            "error_type": "FP_localization",
+            "score": 0.8273,
+            "bbox_xywh": [
+              75.6,
+              180.52,
+              207.52,
+              160.4
+            ],
+            "best_iou_with_gt": 0.4619,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 62,
+            "file_name": "JPEGImages_0_29.jpg",
+            "error_type": "FP_localization",
+            "score": 0.8015,
+            "bbox_xywh": [
+              161.85,
+              235.16,
+              62.85,
+              44.2
+            ],
+            "best_iou_with_gt": 0.4281,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 74,
+            "file_name": "JPEGImages_your-room1.jpg",
+            "error_type": "FP_background",
+            "score": 0.7781,
+            "bbox_xywh": [
+              276.16,
+              365.68,
+              47.32,
+              42.53
+            ],
+            "best_iou_with_gt": 0.1832,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 28,
+            "file_name": "fire_pic(92).jpg",
+            "error_type": "FP_background",
+            "score": 0.7754,
+            "bbox_xywh": [
+              27.45,
+              157.8,
+              87.26,
+              58.72
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 63,
+            "file_name": "JPEGImages_0_46.jpg",
+            "error_type": "FP_localization",
+            "score": 0.7642,
+            "bbox_xywh": [
+              148.99,
+              270.84,
+              128.46,
+              96.91
+            ],
+            "best_iou_with_gt": 0.492,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 71,
+            "file_name": "JPEGImages_40.jpg",
+            "error_type": "FP_localization",
+            "score": 0.7592,
+            "bbox_xywh": [
+              272.77,
+              208.31,
+              71.59,
+              125.45
+            ],
+            "best_iou_with_gt": 0.4616,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 4,
+            "file_name": "fire_img(35).jpg",
+            "error_type": "FP_background",
+            "score": 0.7423,
+            "bbox_xywh": [
+              4.25,
+              361.84,
+              79.13,
+              32.14
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 54,
+            "file_name": "img_not_fire036.png",
+            "error_type": "FP_background",
+            "score": 0.7417,
+            "bbox_xywh": [
+              156.53,
+              66.4,
+              174.11,
+              107.97
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "large",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 8,
+            "file_name": "fire_img(59).jpg",
+            "error_type": "FP_localization",
+            "score": 0.7416,
+            "bbox_xywh": [
+              184.51,
+              271.66,
+              131.88,
+              70.19
+            ],
+            "best_iou_with_gt": 0.3213,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 49,
+            "file_name": "img_fire112.png",
+            "error_type": "FP_localization",
+            "score": 0.7331,
+            "bbox_xywh": [
+              203.57,
+              218.19,
+              65.58,
+              71.2
+            ],
+            "best_iou_with_gt": 0.4791,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 68,
+            "file_name": "JPEGImages_1_78.jpg",
+            "error_type": "FP_localization",
+            "score": 0.7152,
+            "bbox_xywh": [
+              206.16,
+              171.14,
+              67.91,
+              183.47
+            ],
+            "best_iou_with_gt": 0.4181,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 59,
+            "file_name": "img_not_fire075.png",
+            "error_type": "FP_background",
+            "score": 0.7132,
+            "bbox_xywh": [
+              302.84,
+              164.74,
+              109.55,
+              197.49
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "large",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 37,
+            "file_name": "fire_small(64).jpg",
+            "error_type": "FP_localization",
+            "score": 0.7129,
+            "bbox_xywh": [
+              318.54,
+              207.38,
+              46.62,
+              45.26
+            ],
+            "best_iou_with_gt": 0.4515,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 32,
+            "file_name": "fire_small(131).jpg",
+            "error_type": "FP_background",
+            "score": 0.7073,
+            "bbox_xywh": [
+              108.66,
+              209.31,
+              277.24,
+              213.29
+            ],
+            "best_iou_with_gt": 0.0278,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 35,
+            "file_name": "fire_small(51).jpg",
+            "error_type": "FP_localization",
+            "score": 0.6957,
+            "bbox_xywh": [
+              115.53,
+              152.7,
+              42.2,
+              61.63
+            ],
+            "best_iou_with_gt": 0.3788,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 54,
+            "file_name": "img_not_fire036.png",
+            "error_type": "FP_background",
+            "score": 0.6824,
+            "bbox_xywh": [
+              35.9,
+              170.12,
+              133.72,
+              83.42
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "large",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 60,
+            "file_name": "img_not_fire082.png",
+            "error_type": "FP_background",
+            "score": 0.6755,
+            "bbox_xywh": [
+              22.98,
+              208.45,
+              20.02,
+              65.74
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 74,
+            "file_name": "JPEGImages_your-room1.jpg",
+            "error_type": "FP_localization",
+            "score": 0.6695,
+            "bbox_xywh": [
+              286.63,
+              295.47,
+              66.43,
+              70.43
+            ],
+            "best_iou_with_gt": 0.4841,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 71,
+            "file_name": "JPEGImages_40.jpg",
+            "error_type": "FP_background",
+            "score": 0.6641,
+            "bbox_xywh": [
+              7.72,
+              87.73,
+              240.36,
+              240.22
+            ],
+            "best_iou_with_gt": 0.2043,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 58,
+            "file_name": "img_not_fire069.png",
+            "error_type": "FP_background",
+            "score": 0.6617,
+            "bbox_xywh": [
+              261.75,
+              175.81,
+              96.5,
+              67.38
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 30,
+            "file_name": "fire_small(121).jpg",
+            "error_type": "FP_background",
+            "score": 0.655,
+            "bbox_xywh": [
+              169.06,
+              415.9,
+              27.56,
+              33.99
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "small",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 41,
+            "file_name": "img_fire036.png",
+            "error_type": "FP_duplicate",
+            "score": 0.6403,
+            "bbox_xywh": [
+              214.98,
+              211.29,
+              206.08,
+              63.8
+            ],
+            "best_iou_with_gt": 0.744,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 57,
+            "file_name": "img_not_fire064.png",
+            "error_type": "FP_background",
+            "score": 0.6354,
+            "bbox_xywh": [
+              339.21,
+              377.88,
+              33.92,
+              42.28
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 39,
+            "file_name": "fire_small(93).jpg",
+            "error_type": "FP_background",
+            "score": 0.624,
+            "bbox_xywh": [
+              409.18,
+              127.09,
+              90.28,
+              76.38
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          }
+        ]
+      }
+    },
+    "v2_mal_g05_seed1": {
+      "eval_test": {
+        "AP": 0.26962867500718113,
+        "AP50": 0.5998798946483611,
+        "AP75": 0.20059230806277742,
+        "APs": 0.13941831683168318,
+        "APm": 0.15768287040091206,
+        "APl": 0.3984240549976682,
+        "AR1": 0.28390804597701147,
+        "AR10": 0.4287356321839081,
+        "AR100": 0.532183908045977,
+        "ARs": 0.1625,
+        "ARm": 0.4588235294117647,
+        "ARl": 0.6533333333333333,
+        "AR50": 0.9195402298850575,
+        "AR50_maxDets1": 0.5402298850574713,
+        "AR50_maxDets10": 0.7931034482758621
+      },
+      "best_f1": {
+        "rule": "same greedy matching; grid search over conf threshold in [0,1] with 201 points",
+        "iou_threshold": 0.5,
+        "tp": 51,
+        "fp": 15,
+        "fn": 36,
+        "n_gt": 87,
+        "n_selected_preds": 66,
+        "precision": 0.7727272727272727,
+        "recall": 0.5862068965517241,
+        "f1": 0.6666666666666667,
+        "score_threshold": 0.8150000000000001
+      },
+      "error_breakdown": {
+        "conf_threshold": 0.8150000000000001,
+        "iou_threshold": 0.5,
+        "iou_localization_lower": 0.3,
+        "matching_rule": "per-image greedy by score; TP if best unmatched GT IoU>=iou_thr; duplicate if best GT already matched; localization if iou_loc<=IoU<iou_thr; else background",
+        "counts": {
+          "FP_background": 10,
+          "TP": 51,
+          "FP_localization": 7
+        },
+        "size_bucket_counts": {
+          "large": {
+            "FP_background": 6,
+            "TP": 40,
+            "FP_localization": 4
+          },
+          "medium": {
+            "TP": 10,
+            "FP_background": 4,
+            "FP_localization": 3
+          },
+          "small": {
+            "TP": 1
+          }
+        },
+        "top_fp_examples": [
+          {
+            "image_id": 11,
+            "file_name": "fire_img(74).jpg",
+            "error_type": "FP_localization",
+            "score": 0.9507,
+            "bbox_xywh": [
+              171.28,
+              329.69,
+              216.04,
+              130.94
+            ],
+            "best_iou_with_gt": 0.3955,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 21,
+            "file_name": "fire_pic(212).jpg",
+            "error_type": "FP_background",
+            "score": 0.9479,
+            "bbox_xywh": [
+              180.62,
+              202.65,
+              138.04,
+              121.53
+            ],
+            "best_iou_with_gt": 0.2443,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 13,
+            "file_name": "fire_pic(118).jpg",
+            "error_type": "FP_background",
+            "score": 0.9403,
+            "bbox_xywh": [
+              174.15,
+              212.05,
+              161.45,
+              175.34
+            ],
+            "best_iou_with_gt": 0.2674,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 72,
+            "file_name": "JPEGImages_hqdefaultsdfsdf.jpg",
+            "error_type": "FP_localization",
+            "score": 0.9399,
+            "bbox_xywh": [
+              310.44,
+              70.69,
+              201.31,
+              231.17
+            ],
+            "best_iou_with_gt": 0.4723,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 71,
+            "file_name": "JPEGImages_40.jpg",
+            "error_type": "FP_background",
+            "score": 0.9369,
+            "bbox_xywh": [
+              22.83,
+              85.99,
+              236.12,
+              249.85
+            ],
+            "best_iou_with_gt": 0.1999,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 24,
+            "file_name": "fire_pic(63).jpg",
+            "error_type": "FP_localization",
+            "score": 0.9363,
+            "bbox_xywh": [
+              81.83,
+              187.91,
+              153.18,
+              116.35
+            ],
+            "best_iou_with_gt": 0.4164,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 16,
+            "file_name": "fire_pic(138).jpg",
+            "error_type": "FP_background",
+            "score": 0.9229,
+            "bbox_xywh": [
+              332.5,
+              121.71,
+              132.85,
+              111.05
+            ],
+            "best_iou_with_gt": 0.2951,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 35,
+            "file_name": "fire_small(51).jpg",
+            "error_type": "FP_localization",
+            "score": 0.9168,
+            "bbox_xywh": [
+              114.39,
+              152.8,
+              46.19,
+              70.75
+            ],
+            "best_iou_with_gt": 0.3015,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 37,
+            "file_name": "fire_small(64).jpg",
+            "error_type": "FP_background",
+            "score": 0.9111,
+            "bbox_xywh": [
+              106.66,
+              81.57,
+              36.03,
+              52.67
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 63,
+            "file_name": "JPEGImages_0_46.jpg",
+            "error_type": "FP_localization",
+            "score": 0.903,
+            "bbox_xywh": [
+              158.56,
+              274.35,
+              94.44,
+              89.01
+            ],
+            "best_iou_with_gt": 0.4009,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 1,
+            "file_name": "fire_0_34.jpg",
+            "error_type": "FP_background",
+            "score": 0.9024,
+            "bbox_xywh": [
+              297.05,
+              67.6,
+              207.46,
+              128.34
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "large",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 28,
+            "file_name": "fire_pic(92).jpg",
+            "error_type": "FP_localization",
+            "score": 0.8857,
+            "bbox_xywh": [
+              113.43,
+              142.49,
+              237.54,
+              121.43
+            ],
+            "best_iou_with_gt": 0.4068,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 74,
+            "file_name": "JPEGImages_your-room1.jpg",
+            "error_type": "FP_background",
+            "score": 0.8852,
+            "bbox_xywh": [
+              279.36,
+              364.57,
+              43.01,
+              44.83
+            ],
+            "best_iou_with_gt": 0.1903,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 34,
+            "file_name": "fire_small(31).jpg",
+            "error_type": "FP_localization",
+            "score": 0.8849,
+            "bbox_xywh": [
+              332.55,
+              242.57,
+              65.3,
+              51.47
+            ],
+            "best_iou_with_gt": 0.4281,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 24,
+            "file_name": "fire_pic(63).jpg",
+            "error_type": "FP_background",
+            "score": 0.8663,
+            "bbox_xywh": [
+              324.34,
+              230.87,
+              57.21,
+              60.03
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 62,
+            "file_name": "JPEGImages_0_29.jpg",
+            "error_type": "FP_background",
+            "score": 0.8549,
+            "bbox_xywh": [
+              226.42,
+              214.62,
+              212.38,
+              90.34
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 55,
+            "file_name": "img_not_fire048.png",
+            "error_type": "FP_background",
+            "score": 0.8385,
+            "bbox_xywh": [
+              248.32,
+              256.33,
+              50.11,
+              46.45
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": false
+          }
+        ]
+      }
+    },
+    "v2_dhf_attnres_nocoordatt_seed0": {
+      "eval_test": {
+        "AP": 0.2737100976348056,
+        "AP50": 0.5815573864639415,
+        "AP75": 0.2122664104219969,
+        "APs": 0.19053202296686975,
+        "APm": 0.16673248673550553,
+        "APl": 0.39515108042694574,
+        "AR1": 0.26091954022988506,
+        "AR10": 0.46896551724137925,
+        "AR100": 0.6080459770114942,
+        "ARs": 0.5125,
+        "ARm": 0.5205882352941176,
+        "ARl": 0.6911111111111111,
+        "AR50": 0.9310344827586207,
+        "AR50_maxDets1": 0.5057471264367817,
+        "AR50_maxDets10": 0.8045977011494253
+      },
+      "best_f1": {
+        "rule": "same greedy matching; grid search over conf threshold in [0,1] with 201 points",
+        "iou_threshold": 0.5,
+        "tp": 51,
+        "fp": 19,
+        "fn": 36,
+        "n_gt": 87,
+        "n_selected_preds": 70,
+        "precision": 0.7285714285714285,
+        "recall": 0.5862068965517241,
+        "f1": 0.6496815286624203,
+        "score_threshold": 0.555
+      },
+      "error_breakdown": {
+        "conf_threshold": 0.555,
+        "iou_threshold": 0.5,
+        "iou_localization_lower": 0.3,
+        "matching_rule": "per-image greedy by score; TP if best unmatched GT IoU>=iou_thr; duplicate if best GT already matched; localization if iou_loc<=IoU<iou_thr; else background",
+        "counts": {
+          "FP_background": 15,
+          "TP": 51,
+          "FP_localization": 8
+        },
+        "size_bucket_counts": {
+          "large": {
+            "FP_background": 6,
+            "TP": 36,
+            "FP_localization": 5
+          },
+          "medium": {
+            "FP_background": 7,
+            "FP_localization": 3,
+            "TP": 14
+          },
+          "small": {
+            "FP_background": 2,
+            "TP": 1
+          }
+        },
+        "top_fp_examples": [
+          {
+            "image_id": 40,
+            "file_name": "fire_small(95).jpg",
+            "error_type": "FP_background",
+            "score": 0.847,
+            "bbox_xywh": [
+              211.81,
+              193.0,
+              223.89,
+              153.32
+            ],
+            "best_iou_with_gt": 0.0398,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 21,
+            "file_name": "fire_pic(212).jpg",
+            "error_type": "FP_background",
+            "score": 0.8296,
+            "bbox_xywh": [
+              176.92,
+              205.56,
+              132.89,
+              113.41
+            ],
+            "best_iou_with_gt": 0.272,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 71,
+            "file_name": "JPEGImages_40.jpg",
+            "error_type": "FP_background",
+            "score": 0.8206,
+            "bbox_xywh": [
+              44.13,
+              93.09,
+              200.2,
+              231.16
+            ],
+            "best_iou_with_gt": 0.2548,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 16,
+            "file_name": "fire_pic(138).jpg",
+            "error_type": "FP_localization",
+            "score": 0.8133,
+            "bbox_xywh": [
+              334.61,
+              132.65,
+              128.62,
+              92.44
+            ],
+            "best_iou_with_gt": 0.3255,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 11,
+            "file_name": "fire_img(74).jpg",
+            "error_type": "FP_localization",
+            "score": 0.7987,
+            "bbox_xywh": [
+              171.86,
+              326.31,
+              226.3,
+              129.01
+            ],
+            "best_iou_with_gt": 0.4107,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 4,
+            "file_name": "fire_img(35).jpg",
+            "error_type": "FP_background",
+            "score": 0.7924,
+            "bbox_xywh": [
+              3.62,
+              364.86,
+              81.11,
+              29.0
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 64,
+            "file_name": "JPEGImages_0_50.jpg",
+            "error_type": "FP_localization",
+            "score": 0.7798,
+            "bbox_xywh": [
+              8.03,
+              199.55,
+              167.47,
+              72.62
+            ],
+            "best_iou_with_gt": 0.4103,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 35,
+            "file_name": "fire_small(51).jpg",
+            "error_type": "FP_background",
+            "score": 0.7726,
+            "bbox_xywh": [
+              112.55,
+              152.36,
+              47.34,
+              89.28
+            ],
+            "best_iou_with_gt": 0.2331,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 1,
+            "file_name": "fire_0_34.jpg",
+            "error_type": "FP_background",
+            "score": 0.7709,
+            "bbox_xywh": [
+              305.69,
+              67.89,
+              196.81,
+              131.91
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "large",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 68,
+            "file_name": "JPEGImages_1_78.jpg",
+            "error_type": "FP_localization",
+            "score": 0.7255,
+            "bbox_xywh": [
+              207.09,
+              174.97,
+              67.32,
+              171.57
+            ],
+            "best_iou_with_gt": 0.3875,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 51,
+            "file_name": "img_fire117.png",
+            "error_type": "FP_background",
+            "score": 0.7237,
+            "bbox_xywh": [
+              347.58,
+              320.88,
+              71.03,
+              39.44
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 7,
+            "file_name": "fire_img(39).jpg",
+            "error_type": "FP_localization",
+            "score": 0.714,
+            "bbox_xywh": [
+              292.03,
+              260.67,
+              45.32,
+              62.27
+            ],
+            "best_iou_with_gt": 0.3424,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 62,
+            "file_name": "JPEGImages_0_29.jpg",
+            "error_type": "FP_localization",
+            "score": 0.7122,
+            "bbox_xywh": [
+              161.97,
+              231.05,
+              62.62,
+              49.32
+            ],
+            "best_iou_with_gt": 0.385,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 74,
+            "file_name": "JPEGImages_your-room1.jpg",
+            "error_type": "FP_background",
+            "score": 0.7108,
+            "bbox_xywh": [
+              279.25,
+              363.2,
+              47.39,
+              46.89
+            ],
+            "best_iou_with_gt": 0.2204,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 7,
+            "file_name": "fire_img(39).jpg",
+            "error_type": "FP_localization",
+            "score": 0.6965,
+            "bbox_xywh": [
+              292.07,
+              260.64,
+              44.6,
+              61.98
+            ],
+            "best_iou_with_gt": 0.3353,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 60,
+            "file_name": "img_not_fire082.png",
+            "error_type": "FP_background",
+            "score": 0.6954,
+            "bbox_xywh": [
+              21.47,
+              207.96,
+              23.9,
+              71.26
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 24,
+            "file_name": "fire_pic(63).jpg",
+            "error_type": "FP_background",
+            "score": 0.6668,
+            "bbox_xywh": [
+              256.41,
+              241.63,
+              55.65,
+              46.11
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 28,
+            "file_name": "fire_pic(92).jpg",
+            "error_type": "FP_background",
+            "score": 0.6662,
+            "bbox_xywh": [
+              26.19,
+              157.19,
+              89.08,
+              58.66
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "medium",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 63,
+            "file_name": "JPEGImages_0_46.jpg",
+            "error_type": "FP_localization",
+            "score": 0.6599,
+            "bbox_xywh": [
+              154.01,
+              272.17,
+              112.5,
+              95.82
+            ],
+            "best_iou_with_gt": 0.45,
+            "size_bucket": "large",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 30,
+            "file_name": "fire_small(121).jpg",
+            "error_type": "FP_background",
+            "score": 0.609,
+            "bbox_xywh": [
+              342.77,
+              383.03,
+              23.58,
+              42.84
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "small",
+            "image_has_gt": true
+          },
+          {
+            "image_id": 57,
+            "file_name": "img_not_fire064.png",
+            "error_type": "FP_background",
+            "score": 0.6058,
+            "bbox_xywh": [
+              82.3,
+              379.95,
+              20.15,
+              20.66
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "small",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 54,
+            "file_name": "img_not_fire036.png",
+            "error_type": "FP_background",
+            "score": 0.5793,
+            "bbox_xywh": [
+              28.53,
+              168.51,
+              136.48,
+              84.13
+            ],
+            "best_iou_with_gt": 0.0,
+            "size_bucket": "large",
+            "image_has_gt": false
+          },
+          {
+            "image_id": 62,
+            "file_name": "JPEGImages_0_29.jpg",
+            "error_type": "FP_background",
+            "score": 0.5765,
+            "bbox_xywh": [
+              223.78,
+              134.68,
+              231.88,
+              186.93
+            ],
+            "best_iou_with_gt": 0.0827,
+            "size_bucket": "large",
+            "image_has_gt": true
+          }
+        ]
+      }
+    }
+  }
+}

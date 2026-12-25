@@ -276,3 +276,13 @@
     （新增配置 `v2_dcca_r03_seed0_retry.yml`，新输出目录，原失败目录保留）。
 - 3-seed / gamma / ratio 汇总见 `revision/results_summary.md` 与 `revision/EXPERIMENT_MATRIX.md` §12；
   仍无任何 test 评估。
+
+---
+
+## 11. 2026-12-25：关机后恢复检查 + P0 诊断 + AttnRes v2 pilot
+
+- 机器重启后检查：确认队列 8 runs、统一 val/test 评估（34 行 `revision/paper_v2_results.csv`，33 done + 1 failed r03 由 retry 覆盖）均在关机前完成，无数据丢失；无训练进程。
+- Phase C 产物：`revision/benchmark_speed_fp32.json` / `_fp16.json`（512×512, batch1, warmup50/timed200, Params/FLOPs/显存/FPS，含协议）；`tools/analysis/clean_test_report.py` + `revision/clean_test_report.md/json`（B6 FP 分解 + B7 GT 尺寸统计：74 图/87 实例，COCO 绝对面积 bucket large45/medium34/small8）。
+- **协议核对发现**：`train.py` 的 argparse `--use-amp` 默认 False，而 `update_dict` 会把默认 False 覆盖 YAML 的 `use_amp: True`；因此之前所有 paper_v2 训练实际以 FP32 运行（统一一致，公平性不受影响）；后续文档/回复信应如实写 FP32 训练（benchmark 同时给了 FP32/FP16 推理）。若要改变需单独决定并全矩阵一致。
+- **P0 AttnRes 诊断**（`tools/analysis/attnres_alpha_diagnostics.py`, `revision/attnres_alpha_diagnostics.md/json`）：对 `v2_dhf_attnres_nocoordatt_seed0/best_stg2.pth` 评估 8 个 val batch（每模块 65536 位置）：7 个融合模块的 depth-attention 归一化熵≈1.0000，mean max alpha≈1/T（完全均匀），query 范数仅 0.05–0.33 → 证实 AttnRes v1 退化为均匀历史平均（D1/D2/D6/D8）。
+- 据此实现 **AttnRes v2** 最小修正（`attnres_v2`：凸组合 + 可学习 scalar gate，去掉 1×1 out_proj / 1/sqrt(C_m) 缩放，query/gate 使用 wd=0 参数组），新配置 `v2_dhf_attnresv2_nocoordatt_seed0.yml`（46,684,313 trainable；optimizer 4 groups；forward smoke OK），句柄 `experiments/queue_attnresv2.yaml` 已在 tmux `attnresv2_queue` 启动（约 3.5h），`disk_guard` 已恢复。

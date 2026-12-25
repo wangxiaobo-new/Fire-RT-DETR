@@ -166,3 +166,15 @@
     γ=2.0 时 MAL-only ≈ base。需要多 seed 或固定评估策略复核。
 - DCCA ratio（seed0）：r=0.10 → AP 0.2774（best_ep136）；r=0.20（`v2_dcca_seed0`）0.2664（best_ep46）；r=0.30 运行中。尚无趋势结论。
 - 未做任何 test 评估；旧 57.3/60.6 与新 val 数字不可混比。
+
+## 13. 2026-12-24/25：确认实验（Phase B）完成结果与 val/test 对比
+
+- 确认队列 `experiments/queue_confirm.yaml` 8 runs 全部完成：AttnRes 无 CoordAtt seeds1/2；MAL γ=0.5 seeds1/2；MAL γ=2.0 seeds1/2；DCCA r=0.30 seeds1/2。统一 val/test 评估全部完成（`revision/paper_v2_results.csv` 34 行；33 done run + 1 failed 原 r03 已由 retry 覆盖）。详见 `revision/results_summary.md` 的 Confirmation round 表。
+- 关键结果：
+  - DCCA r=0.30 3-seed val 0.2996±0.0073（最高），test 0.2777±0.0196，与 r=0.20（val 0.2856±0.0169 / test 0.2754±0.0126）test 相近；r=0.10 单 seed val 0.2774。
+  - MAL γ=0.5 3-seed val 0.2935±0.0023（明显高于 γ=2.0 的 0.2799±0.0114），但 test 0.2589±0.0122 与 γ=2.0 的 0.2639±0.0133 接近/略低；**不能只凭 val 宣称 γ=0.5 在所有指标上胜出**。
+  - AttnRes 无 CoordAtt 3-seed val 0.2869±0.0092 / test 0.2519±0.0212，与 C0/老 full 无显著净优势；`full_attnres` 单 seed val 0.2742/test 0.2501 更差。结构审计见 `revision/ATTNRES_DESIGN_AUDIT.md`（D1–D10 缺陷）。
+  - full old（DHF conv + CoordAtt + DCCA r0.2 + MAL γ2.0）3-seed val 0.2887±0.0112 / test 0.2574±0.0144。
+- B4/B6/B7 产物：
+  - `revision/benchmark_speed_fp32.json`（及 fp16 完成后 `benchmark_speed_fp16.json`）：512×512、batch=1、warmup 50、timed 200、FP32/AMP；base 42.85M/81.28G/83.1 FPS；DCCA 45.88M/93.46G/68.1 FPS；full 47.21M/94.62G/56.5 FPS；DHF(conv) 44.18M/82.45G/65.1 FPS；AttnRes 45.93M/93.51G/64.6 FPS（均为 deploy 模型参数）。
+  - `revision/clean_test_report.md` / `clean_test_summary.json`（`tools/analysis/clean_test_report.py`）：GT test 74 图/87 实例/11 负样本；bbox 面积均值 14320 px²、中位数 9410；COCO 绝对面积分组 small=8/medium=34/large=45（说明“小目标主导”依赖相对面积定义，需按新统计改写图 7）；按每 run best-F1 阈值的 FP 分解（例如 full_seed0 在 thr=0.27: TP56/FP_bg21/FP_dup2/FP_loc10；dcca_seed0 thr=0.675: TP50/FB17/dup1/loc4）与 top FP 示例在 JSON 中。

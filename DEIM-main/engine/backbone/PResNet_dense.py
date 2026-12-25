@@ -811,17 +811,28 @@ class AttnResHistoryFusion(nn.Module):
     DenseFormer depth-weighted aggregation, adapted to a few CNN memory slices.
     """
 
-    def __init__(self, mem_channels: int, num_blocks: int):
+    def __init__(self, mem_channels: int, num_blocks: int, variant: str = 'v1'):
         super().__init__()
         self.mem_channels = int(mem_channels)
         self.num_blocks = int(num_blocks)
+        self.variant = str(variant)
         # Per-block learned pseudo-query (AttnRes w_l), shared over spatial positions.
         self.query = nn.Parameter(torch.zeros(self.mem_channels))
-        # Zero-init residual projection: exact identity at init.
-        self.out_proj = nn.Conv2d(self.mem_channels, self.mem_channels, kernel_size=1, bias=False)
-        nn.init.zeros_(self.out_proj.weight)
-        self.scale = self.mem_channels ** -0.5
         self.eps = 1e-6
+        self.last_alpha = None
+        if self.variant == 'v2':
+            # Revision v2: convex mix + learnable scalar gate (no extra 1x1 projection);
+            # no 1/sqrt(C_m) logit shrink; gate initialised small so baseline stays near-identity
+            # but query receives non-zero gradients from step 1.
+            self.out_proj = None
+            self.scale = 1.0
+            self.gate_logit = nn.Parameter(torch.logit(torch.tensor(0.05)))
+        else:
+            # v1 legacy: zero-init residual projection (exact identity at init).
+            self.out_proj = nn.Conv2d(self.mem_channels, self.mem_channels, kernel_size=1, bias=False)
+            nn.init.zeros_(self.out_proj.weight)
+            self.scale = self.mem_channels ** -0.5
+            self.gate_logit = None
 
     def forward(self, query_idx, current_mem, history_mem_list):
         tokens = [current_mem] + list(history_mem_list)
@@ -832,7 +843,13 @@ class AttnResHistoryFusion(nn.Module):
         v_norm = v_f * torch.rsqrt(v_f.pow(2).mean(dim=2, keepdim=True) + self.eps)
         logits = (v_norm * self.query.float().view(1, 1, -1, 1, 1)).sum(dim=2) * self.scale
         alpha = torch.softmax(logits, dim=1).to(v.dtype)
+        if not self.training:
+            # Diagnostics only (P0 audit): expose depth-attention weights without changing outputs.
+            self.last_alpha = alpha.detach()
         mix = (alpha.unsqueeze(2) * v).sum(dim=1)  # (B, C_m, H, W)
+        if self.variant == 'v2':
+            gate = torch.sigmoid(self.gate_logit)
+            return current_mem + gate * (mix - current_mem)
         return current_mem + self.out_proj(mix)
 
 
@@ -1307,10 +1324,11 @@ class DenseBlocks(nn.Module):
                     mem_channels=self.memory_allocator.memory_channels,
                     num_blocks=i + 1,
                 )
-            elif fusion_mode in ('attnres', 'attn_res', 'depth_attn'):
+            elif fusion_mode in ('attnres', 'attn_res', 'depth_attn', 'attnres_v2'):
                 fusion = AttnResHistoryFusion(
                     mem_channels=self.memory_allocator.memory_channels,
                     num_blocks=i + 1,
+                    variant='v2' if fusion_mode == 'attnres_v2' else 'v1',
                 )
             else:
                 # fixed_query 模式共享一个 fusion（内部通过 block_queries[query_idx] 区分）

@@ -1,0 +1,10 @@
+# AttnRes v2 minimal-fix pilot (P1 from revision/ATTNRES_DESIGN_AUDIT.md).
+# Single RTX 5070: run serially; config is paper_v2 versioned with explicit freeze.
+defaults:
+  seed: 0
+runs:
+  - id: v2_dhf_attnresv2_nocoordatt_seed0
+    config: DEIM-main/configs/paper_v2/v2_dhf_attnresv2_nocoordatt_seed0.yml
+    output_dir: outputs/paper_v2/v2_dhf_attnresv2_nocoordatt_seed0
+    seed: 0
+    notes: "AttnRes v2 minimal structural fix (convex gate, no 1x1 out_proj, no logit shrink, query/gate wd=0); DCCA+MAL noCoordAtt"
