@@ -98,7 +98,10 @@ def evaluate(run, ann, predictions):
     if set(counts.values()) != {300}:
         raise ValueError('Expected 300 unfiltered predictions per validation image')
     check = measure({i: g for i, g in gt.items() if g}, [p for p in pred if gt[p['image_id']]])[0]
-    if any(check[k] != ref['prf_at_conf'][k] for k in ('tp', 'fp', 'fn')):
+    # all-images-v2: prf_at_conf now includes negative-image FP; our `check` above is
+    # positive-image-only, so compare against the archived legacy positive-image counts.
+    ref_prf = ref.get('prf_legacy_before_all_images_fix', {}).get('prf_at_conf', ref['prf_at_conf'])
+    if any(check[k] != ref_prf[k] for k in ('tp', 'fp', 'fn')):
         raise ValueError('Historical positive-image counts differ; verify source first')
     return dict(run=run, prediction_sha256=hashlib.sha256(predictions).hexdigest(), **compare(gt, pred))
 
