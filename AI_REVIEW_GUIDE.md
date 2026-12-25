@@ -83,3 +83,8 @@ markdown 文件），并提交/推送到 `experiment/validation-audit` 分支；
 - 需要补的实验/对照：
 - 优先级：P0/P1/P2
 ```
+
+> 审阅分支约定：除 `experiment/validation-audit` 的 `review/AI_REVIEW_FEEDBACK.md` 外，
+> 审阅者也可以在 `experiment/ai2-*` 等分支提交 `AI2_*.md/txt` 与 `review/` 文件；
+> `pipeline/pre_experiment_pull.sh` 会扫描所有 `experiment/*` 分支并把文档镜像到
+> `revision/github_review/<branch-slug>/`，实验前必须阅读最新反馈。

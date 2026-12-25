@@ -103,8 +103,11 @@ column -s, -t experiments/registry.csv | less -S
 
 - 审阅仓库：`https://github.com/wangxiaobo-new/Fire-RT-DETR`，分支 `experiment/validation-audit`
   （本地便携镜像 `/home/wxb/Fire-RT-DETR`；研究主工作区仍是 `/home/wxb/mamba-main`）。
-- 另一个 AI 的改进措施/意见写在仓库 `review/AI_REVIEW_FEEDBACK.md`（或 `review/` 下文件）；
-  local 镜像在 `revision/github_review/`。
+- 另一个 AI 的改进措施/意见可能出现在任意 `experiment/*` 分支（如
+  `experiment/ai2-recall`、`experiment/ai2-dhf-controls`、`experiment/ai2-dcca-region`，
+  文件如 `AI2_RECALL.md`、`AI2_HANDOFF.txt`、`AI2_DCCA_HANDOFF.md`、`review/*`），
+  自动镜像在 `revision/github_review/<branch-slug>/`；请以最新 AI2 handoff 为准
+  （当前 `AI2_RECALL.md`：不启动新训练、不中断进行中的作业、先解决漏报/误报与评估统计问题）。
 - **每次开始任何新实验前必须运行**（`pipeline/run_queue.py` 启动时也会自动调用）：
   ```bash
   bash pipeline/pre_experiment_pull.sh
