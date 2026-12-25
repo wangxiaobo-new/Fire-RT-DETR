@@ -21,6 +21,10 @@
 - 本仓库**不包含**数据集、权重、训练输出（`outputs/` 等已忽略）；数据用于本地运行
   时按 `DEIM-main/data/clean_split_v2` 路径挂载/软链即可。
 
+### AI2 独立审阅入口：C3 区域反馈（未训练）
+
+先读 [AI2_DCCA_HANDOFF.md](AI2_DCCA_HANDOFF.md)，先诊断再决定是否训练；独立队列 `experiments/queue_ai2_region.yaml` 不进入默认调度。回传验证摘要，先排查 M 组能否解释 D 组效果。
+
 ## 2. 研究文档导航（建议按此顺序阅读）
 
 1. `idea-stage/IDEA_REPORT.md` — **DHF 重新设计 idea discovery 报告**（12 个候选筛选；

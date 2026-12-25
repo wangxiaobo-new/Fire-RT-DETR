@@ -31,7 +31,12 @@ class DEIM(nn.Module):
         # 前向流水：backbone -> encoder -> decoder
         x = self.backbone(x)
         x = self.encoder(x)
-        x = self.decoder(x, targets)
+        if self.training and getattr(self.encoder, 'ai2_supervised', False):
+            feats, logits = x
+            x = self.decoder(feats, targets)
+            x['aux_region_logits'] = logits
+        else:
+            x = self.decoder(x, targets)
 
         return x
 

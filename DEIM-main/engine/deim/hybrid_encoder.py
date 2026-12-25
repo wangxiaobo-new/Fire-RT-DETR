@@ -1201,6 +1201,8 @@ class HS3_HybridEncoder(nn.Module):#带有幅相特性SMSA融合
                  version='dfine',
                  use_dcca=True,
                  dcca_ratio=(0.20, 0.20),
+                 ai2_region='off',
+                 ai2_allpass=False,
                  ):
         super().__init__()
         """
@@ -1274,6 +1276,20 @@ class HS3_HybridEncoder(nn.Module):#带有幅相特性SMSA融合
         else:
             # DCCA ablation control: keep module path so forward code is unchanged.
             self.hfp_laterals = nn.ModuleList([nn.Identity() for _ in range(num_lateral)])
+
+        if ai2_region not in ('off', 'aux', 'unsup', 'residual', 'full', 'mean'):
+            raise ValueError('Unknown AI2 region mode')
+        self.ai2_region = ai2_region
+        self.ai2_supervised = ai2_region in ('aux', 'residual', 'full', 'mean')
+        self.ai2_scale = 1.0  # evaluation intervention only
+        if ai2_region != 'off' or ai2_allpass:
+            if not self.use_dcca or list(feat_strides) != [8, 16, 32] or num_lateral != 2:
+                raise ValueError('AI2 requires DCCA on C3/C4')
+            if ai2_allpass:
+                self.hfp_laterals[1].fft.ratio = (0., 0.)
+            if ai2_region != 'off':
+                from .ai2_region import RegionHead
+                self.region_head = RegionHead(hidden_dim)
        
 
         # bottom-up pan
@@ -1374,9 +1390,15 @@ class HS3_HybridEncoder(nn.Module):#带有幅相特性SMSA融合
             feat_heigh = self.lateral_convs[k](feat_heigh)
             inner_outs[0] = feat_heigh #始终代表“当前最高语义、最低分辨率的融合特征
             # apply HFP to the lateral (lower) feature
-            processed_low = self.hfp_laterals[k](feat_low)
-            #processed_low = self.lateral_convs[k](processed_low)
-            # upsample higher feature
+            if idx == 1 and (self.ai2_region != 'off' or self.ai2_scale != 1.):
+                from .ai2_region import apply_c3
+                if self.ai2_scale != 1. and (self.training or self.ai2_region != 'off'):
+                    raise ValueError('Scale probe requires ungated evaluation')
+                processed_low, region_z = apply_c3(
+                    self.hfp_laterals[k].fft, feat_low, getattr(self, 'region_head', None),
+                    self.ai2_region, self.ai2_scale)
+            else:
+                processed_low = self.hfp_laterals[k](feat_low)
             upsample_feat = F.interpolate(feat_heigh, scale_factor=2., mode='bilinear')
             inner_out = self.fpn_blocks[k](torch.cat([upsample_feat, processed_low], dim=1))
             inner_outs.insert(0, inner_out)
@@ -1389,6 +1411,8 @@ class HS3_HybridEncoder(nn.Module):#带有幅相特性SMSA融合
             out = self.pan_blocks[idx](torch.cat([downsample_feat, feat_height], dim=1))
             outs.append(out)
 
+        if self.training and self.ai2_supervised:
+            return outs, region_z
         return outs
 ''' @register()
 class HS3_HybridEncoderwithMamba(nn.Module):#带有幅相特性SMSA融合同时使用Mamba2EncoderLayer

@@ -436,6 +436,10 @@ class DEIMCriterion(nn.Module):
 
         # For debugging Objects365 pre-train.
         losses = {k:torch.nan_to_num(v, nan=0.0) for k, v in losses.items()}
+        if 'aux_region_logits' in outputs:
+            from .ai2_region import region_loss
+            losses['loss_region'] = self.weight_dict['loss_region'] * region_loss(
+                outputs['aux_region_logits'], targets)
         return losses
 
     # forward：主入口，负责：

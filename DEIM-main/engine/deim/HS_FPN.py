@@ -340,8 +340,7 @@ class DctSpatialInteraction1(BaseModule):#离散余弦变换，最终在论文�
         mask[:h0, :w0] = 0
         return mask
 
-    def forward(self, x):
-        # x: (N, C, H, W)
+    def forward(self, x, region_gain=None):
         n, c, h, w = x.size()
         skip = x
         x_fp32 = x if x.dtype == torch.float32 else x.float()
@@ -357,8 +356,11 @@ class DctSpatialInteraction1(BaseModule):#离散余弦变换，最终在论文�
         out_high_conv = self.select2(out_high)
         out_high_channel = self.channel_attn._channel_self_attention(out_high_conv)
         
-        out = skip + self.hf_gate_conv * out_high_conv + self.hf_gate_attn * out_high_channel
-        return out
+        a = self.hf_gate_conv * out_high_conv
+        b = self.hf_gate_attn * out_high_channel
+        if region_gain is None:
+            return skip + a + b
+        return skip + region_gain * a + region_gain * b
 class DctSpatialInteraction_fft_SMSA(BaseModule):
     # 中文注释：FFT+SCSA 融合版
     # 1) 先通过 DctSpatialInteraction_fft 在频域做幅度/相位调制，增强高频细节与结构信息；
