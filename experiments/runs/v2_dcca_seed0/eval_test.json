@@ -49,34 +49,56 @@
     "AR50_maxDets10": 0.8045977011494253
   },
   "prf_at_conf": {
-    "rule": "per-image greedy matching, predictions sorted by score desc, best unmatched GT by IoU, match if IoU >= iou_threshold; precision=TP/(TP+FP), recall=TP/(TP+FN), F1=2PR/(P+R)",
+    "rule": "all-images-v2: per-image greedy matching over ALL images (including negative images); predictions sorted by score desc, best unmatched GT by IoU, match if IoU >= iou_threshold; precision=TP/(TP+FP), recall=TP/(TP+FN), F1=2PR/(P+R)",
     "conf_threshold": 0.73,
     "iou_threshold": 0.5,
     "tp": 46,
-    "fp": 11,
+    "fp": 14,
     "fn": 41,
     "n_gt": 87,
-    "n_selected_preds": 57,
-    "precision": 0.8070175438596491,
+    "n_selected_preds": 60,
+    "precision": 0.7666666666666667,
     "recall": 0.5287356321839081,
-    "f1": 0.638888888888889
+    "f1": 0.6258503401360546
   },
   "best_f1": {
-    "rule": "same greedy matching; grid search over conf threshold in [0,1] with 201 points",
+    "rule": "all-images-v2: same greedy matching over ALL images; grid search over conf threshold in [0,1] with 201 points",
     "iou_threshold": 0.5,
-    "tp": 50,
-    "fp": 17,
-    "fn": 37,
+    "tp": 49,
+    "fp": 18,
+    "fn": 38,
     "n_gt": 87,
     "n_selected_preds": 67,
-    "precision": 0.746268656716418,
-    "recall": 0.5747126436781609,
-    "f1": 0.6493506493506493,
-    "score_threshold": 0.675
+    "precision": 0.7313432835820896,
+    "recall": 0.5632183908045977,
+    "f1": 0.6363636363636364,
+    "score_threshold": 0.6950000000000001
   },
   "definitions": {
     "coco_metrics": "pycocotools COCOeval bbox, 101-pt AP, maxDets=100; arrays in order [AP, AP50, AP75, APs, APm, APl, AR1, AR10, AR100, ARs, ARm, ARl]",
     "AR50": "COCOeval with iouThrs=[0.5], maxDets=100 -> stats[8] (Average Recall at IoU=0.50)"
   },
-  "notes": "post-train eval for v2_dcca_seed0; best_stg1 (pre-final-stage best)"
+  "notes": "post-train eval for v2_dcca_seed0; best_stg1 (pre-final-stage best)",
+  "prf_legacy_before_all_images_fix": {
+    "prf_at_conf": {
+      "tp": 46,
+      "fp": 11,
+      "fn": 41,
+      "n_selected_preds": 57,
+      "precision": 0.8070175438596491,
+      "recall": 0.5287356321839081,
+      "f1": 0.638888888888889
+    },
+    "best_f1": {
+      "score_threshold": 0.675,
+      "tp": 50,
+      "fp": 17,
+      "fn": 37,
+      "precision": 0.746268656716418,
+      "recall": 0.5747126436781609,
+      "f1": 0.6493506493506493
+    },
+    "note": "computed by pre-fix eval_unified.py that skipped negative (zero-GT) images in PRF loop; do NOT cite"
+  },
+  "prf_version": "all-images-v2"
 }

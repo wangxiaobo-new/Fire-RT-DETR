@@ -275,7 +275,9 @@ def main() -> None:
                                                      use_amp=args.amp)
 
     coco_gt = COCO(str(ann_file))
-    gt_anns = collections.defaultdict(list)
+    # all-images-v2: initialise an entry for EVERY image (including negative images
+    # with zero annotations) so PRF/best-F1 count false positives on negative images.
+    gt_anns = {int(i): [] for i in coco_gt.getImgIds()}
     for ann in coco_gt.loadAnns(coco_gt.getAnnIds()):
         gt_anns[int(ann["image_id"])].append(ann)
     n_gt = sum(len(v) for v in gt_anns.values())
@@ -325,16 +327,18 @@ def main() -> None:
             "n_predictions": int(len(preds)),
         },
         "coco_metrics": stats,
+        "prf_version": "all-images-v2",
         "prf_at_conf": {
-            "rule": "per-image greedy matching, predictions sorted by score desc, "
-                    "best unmatched GT by IoU, match if IoU >= iou_threshold; "
+            "rule": "all-images-v2: per-image greedy matching over ALL images (contrast: annotations "
+                    "dict initialized for every image id including negative images); predictions sorted "
+                    "by score desc, best unmatched GT by IoU, match if IoU >= iou_threshold; "
                     "precision=TP/(TP+FP), recall=TP/(TP+FN), F1=2PR/(P+R)",
             "conf_threshold": float(args.conf_threshold),
             "iou_threshold": float(args.iou_threshold),
             **prf,
         },
         "best_f1": {
-            "rule": "same greedy matching; grid search over conf threshold in [0,1] with 201 points",
+            "rule": "all-images-v2: same greedy matching over ALL images; grid search over conf threshold in [0,1] with 201 points",
             "iou_threshold": float(args.iou_threshold),
             **best_f1,
         },

@@ -97,40 +97,39 @@
         "AR50_maxDets10": 0.7701149425287356
       },
       "best_f1": {
-        "rule": "same greedy matching; grid search over conf threshold in [0,1] with 201 points",
+        "rule": "all-images-v2: same greedy matching over ALL images; grid search over conf threshold in [0,1] with 201 points",
         "iou_threshold": 0.5,
-        "tp": 56,
-        "fp": 29,
-        "fn": 31,
+        "tp": 52,
+        "fp": 24,
+        "fn": 35,
         "n_gt": 87,
-        "n_selected_preds": 85,
-        "precision": 0.6588235294117647,
-        "recall": 0.6436781609195402,
-        "f1": 0.6511627906976745,
-        "score_threshold": 0.27
+        "n_selected_preds": 76,
+        "precision": 0.6842105263157895,
+        "recall": 0.5977011494252874,
+        "f1": 0.638036809815951,
+        "score_threshold": 0.52
       },
       "error_breakdown": {
-        "conf_threshold": 0.27,
+        "conf_threshold": 0.52,
         "iou_threshold": 0.5,
         "iou_localization_lower": 0.3,
         "matching_rule": "per-image greedy by score; TP if best unmatched GT IoU>=iou_thr; duplicate if best GT already matched; localization if iou_loc<=IoU<iou_thr; else background",
         "counts": {
-          "FP_background": 21,
-          "TP": 56,
-          "FP_localization": 10,
-          "FP_duplicate": 2
+          "FP_background": 14,
+          "TP": 52,
+          "FP_localization": 9,
+          "FP_duplicate": 1
         },
         "size_bucket_counts": {
           "large": {
-            "FP_background": 9,
-            "TP": 38,
-            "FP_localization": 6,
-            "FP_duplicate": 1
+            "FP_background": 7,
+            "TP": 36,
+            "FP_localization": 6
           },
           "medium": {
-            "FP_background": 12,
-            "TP": 16,
-            "FP_localization": 4,
+            "FP_background": 7,
+            "TP": 14,
+            "FP_localization": 3,
             "FP_duplicate": 1
           },
           "small": {
@@ -497,96 +496,6 @@
             "best_iou_with_gt": 0.0,
             "size_bucket": "large",
             "image_has_gt": true
-          },
-          {
-            "image_id": 55,
-            "file_name": "img_not_fire048.png",
-            "error_type": "FP_background",
-            "score": 0.5174,
-            "bbox_xywh": [
-              253.95,
-              256.81,
-              43.68,
-              41.76
-            ],
-            "best_iou_with_gt": 0.0,
-            "size_bucket": "medium",
-            "image_has_gt": false
-          },
-          {
-            "image_id": 42,
-            "file_name": "img_fire050.png",
-            "error_type": "FP_background",
-            "score": 0.5043,
-            "bbox_xywh": [
-              304.3,
-              277.07,
-              44.22,
-              81.53
-            ],
-            "best_iou_with_gt": 0.0304,
-            "size_bucket": "medium",
-            "image_has_gt": true
-          },
-          {
-            "image_id": 28,
-            "file_name": "fire_pic(92).jpg",
-            "error_type": "FP_background",
-            "score": 0.489,
-            "bbox_xywh": [
-              200.29,
-              282.39,
-              80.63,
-              41.93
-            ],
-            "best_iou_with_gt": 0.0,
-            "size_bucket": "medium",
-            "image_has_gt": true
-          },
-          {
-            "image_id": 63,
-            "file_name": "JPEGImages_0_46.jpg",
-            "error_type": "FP_localization",
-            "score": 0.4617,
-            "bbox_xywh": [
-              151.49,
-              273.39,
-              108.56,
-              84.35
-            ],
-            "best_iou_with_gt": 0.4148,
-            "size_bucket": "medium",
-            "image_has_gt": true
-          },
-          {
-            "image_id": 24,
-            "file_name": "fire_pic(63).jpg",
-            "error_type": "FP_background",
-            "score": 0.448,
-            "bbox_xywh": [
-              88.98,
-              190.68,
-              225.43,
-              112.84
-            ],
-            "best_iou_with_gt": 0.2918,
-            "size_bucket": "large",
-            "image_has_gt": true
-          },
-          {
-            "image_id": 54,
-            "file_name": "img_not_fire036.png",
-            "error_type": "FP_background",
-            "score": 0.4449,
-            "bbox_xywh": [
-              38.35,
-              171.65,
-              127.34,
-              84.35
-            ],
-            "best_iou_with_gt": 0.0,
-            "size_bucket": "large",
-            "image_has_gt": false
           }
         ]
       }
@@ -610,37 +519,37 @@
         "AR50_maxDets10": 0.8045977011494253
       },
       "best_f1": {
-        "rule": "same greedy matching; grid search over conf threshold in [0,1] with 201 points",
+        "rule": "all-images-v2: same greedy matching over ALL images; grid search over conf threshold in [0,1] with 201 points",
         "iou_threshold": 0.5,
-        "tp": 50,
-        "fp": 17,
-        "fn": 37,
+        "tp": 49,
+        "fp": 18,
+        "fn": 38,
         "n_gt": 87,
         "n_selected_preds": 67,
-        "precision": 0.746268656716418,
-        "recall": 0.5747126436781609,
-        "f1": 0.6493506493506493,
-        "score_threshold": 0.675
+        "precision": 0.7313432835820896,
+        "recall": 0.5632183908045977,
+        "f1": 0.6363636363636364,
+        "score_threshold": 0.6950000000000001
       },
       "error_breakdown": {
-        "conf_threshold": 0.675,
+        "conf_threshold": 0.6950000000000001,
         "iou_threshold": 0.5,
         "iou_localization_lower": 0.3,
         "matching_rule": "per-image greedy by score; TP if best unmatched GT IoU>=iou_thr; duplicate if best GT already matched; localization if iou_loc<=IoU<iou_thr; else background",
         "counts": {
-          "FP_background": 17,
-          "TP": 50,
-          "FP_localization": 4,
+          "TP": 49,
+          "FP_background": 14,
+          "FP_localization": 3,
           "FP_duplicate": 1
         },
         "size_bucket_counts": {
           "large": {
-            "FP_background": 8,
-            "TP": 38,
-            "FP_localization": 3
+            "TP": 37,
+            "FP_background": 7,
+            "FP_localization": 2
           },
           "medium": {
-            "FP_background": 9,
+            "FP_background": 7,
             "FP_localization": 1,
             "TP": 11,
             "FP_duplicate": 1
@@ -919,66 +828,6 @@
             "best_iou_with_gt": 0.1928,
             "size_bucket": "medium",
             "image_has_gt": true
-          },
-          {
-            "image_id": 51,
-            "file_name": "img_fire117.png",
-            "error_type": "FP_background",
-            "score": 0.693,
-            "bbox_xywh": [
-              343.24,
-              324.14,
-              76.81,
-              37.1
-            ],
-            "best_iou_with_gt": 0.0,
-            "size_bucket": "medium",
-            "image_has_gt": true
-          },
-          {
-            "image_id": 1,
-            "file_name": "fire_0_34.jpg",
-            "error_type": "FP_background",
-            "score": 0.6885,
-            "bbox_xywh": [
-              313.75,
-              61.38,
-              183.79,
-              141.45
-            ],
-            "best_iou_with_gt": 0.0,
-            "size_bucket": "large",
-            "image_has_gt": false
-          },
-          {
-            "image_id": 53,
-            "file_name": "img_not_fire032.png",
-            "error_type": "FP_background",
-            "score": 0.6822,
-            "bbox_xywh": [
-              202.44,
-              71.76,
-              51.61,
-              45.42
-            ],
-            "best_iou_with_gt": 0.0,
-            "size_bucket": "medium",
-            "image_has_gt": false
-          },
-          {
-            "image_id": 69,
-            "file_name": "JPEGImages_1_79.jpg",
-            "error_type": "FP_localization",
-            "score": 0.6753,
-            "bbox_xywh": [
-              201.18,
-              177.28,
-              79.62,
-              176.97
-            ],
-            "best_iou_with_gt": 0.3689,
-            "size_bucket": "large",
-            "image_has_gt": true
           }
         ]
       }
@@ -1002,16 +851,16 @@
         "AR50_maxDets10": 0.8275862068965517
       },
       "best_f1": {
-        "rule": "same greedy matching; grid search over conf threshold in [0,1] with 201 points",
+        "rule": "all-images-v2: same greedy matching over ALL images; grid search over conf threshold in [0,1] with 201 points",
         "iou_threshold": 0.5,
         "tp": 53,
-        "fp": 27,
+        "fp": 34,
         "fn": 34,
         "n_gt": 87,
-        "n_selected_preds": 80,
-        "precision": 0.6625,
+        "n_selected_preds": 87,
+        "precision": 0.6091954022988506,
         "recall": 0.6091954022988506,
-        "f1": 0.6347305389221558,
+        "f1": 0.6091954022988506,
         "score_threshold": 0.55
       },
       "error_breakdown": {
@@ -1515,16 +1364,16 @@
         "AR50_maxDets10": 0.7931034482758621
       },
       "best_f1": {
-        "rule": "same greedy matching; grid search over conf threshold in [0,1] with 201 points",
+        "rule": "all-images-v2: same greedy matching over ALL images; grid search over conf threshold in [0,1] with 201 points",
         "iou_threshold": 0.5,
         "tp": 51,
-        "fp": 15,
+        "fp": 17,
         "fn": 36,
         "n_gt": 87,
-        "n_selected_preds": 66,
-        "precision": 0.7727272727272727,
+        "n_selected_preds": 68,
+        "precision": 0.75,
         "recall": 0.5862068965517241,
-        "f1": 0.6666666666666667,
+        "f1": 0.6580645161290322,
         "score_threshold": 0.8150000000000001
       },
       "error_breakdown": {
@@ -1830,16 +1679,16 @@
         "AR50_maxDets10": 0.8045977011494253
       },
       "best_f1": {
-        "rule": "same greedy matching; grid search over conf threshold in [0,1] with 201 points",
+        "rule": "all-images-v2: same greedy matching over ALL images; grid search over conf threshold in [0,1] with 201 points",
         "iou_threshold": 0.5,
         "tp": 51,
-        "fp": 19,
+        "fp": 23,
         "fn": 36,
         "n_gt": 87,
-        "n_selected_preds": 70,
-        "precision": 0.7285714285714285,
+        "n_selected_preds": 74,
+        "precision": 0.6891891891891891,
         "recall": 0.5862068965517241,
-        "f1": 0.6496815286624203,
+        "f1": 0.6335403726708073,
         "score_threshold": 0.555
       },
       "error_breakdown": {

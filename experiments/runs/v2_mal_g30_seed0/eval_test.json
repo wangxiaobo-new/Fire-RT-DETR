@@ -49,7 +49,7 @@
     "AR50_maxDets10": 0.7701149425287356
   },
   "prf_at_conf": {
-    "rule": "per-image greedy matching, predictions sorted by score desc, best unmatched GT by IoU, match if IoU >= iou_threshold; precision=TP/(TP+FP), recall=TP/(TP+FN), F1=2PR/(P+R)",
+    "rule": "all-images-v2: per-image greedy matching over ALL images (including negative images); predictions sorted by score desc, best unmatched GT by IoU, match if IoU >= iou_threshold; precision=TP/(TP+FP), recall=TP/(TP+FN), F1=2PR/(P+R)",
     "conf_threshold": 0.73,
     "iou_threshold": 0.5,
     "tp": 27,
@@ -62,21 +62,43 @@
     "f1": 0.4576271186440678
   },
   "best_f1": {
-    "rule": "same greedy matching; grid search over conf threshold in [0,1] with 201 points",
+    "rule": "all-images-v2: same greedy matching over ALL images; grid search over conf threshold in [0,1] with 201 points",
     "iou_threshold": 0.5,
     "tp": 50,
-    "fp": 18,
+    "fp": 24,
     "fn": 37,
     "n_gt": 87,
-    "n_selected_preds": 68,
-    "precision": 0.7352941176470589,
+    "n_selected_preds": 74,
+    "precision": 0.6756756756756757,
     "recall": 0.5747126436781609,
-    "f1": 0.6451612903225806,
-    "score_threshold": 0.54
+    "f1": 0.6211180124223602,
+    "score_threshold": 0.545
   },
   "definitions": {
     "coco_metrics": "pycocotools COCOeval bbox, 101-pt AP, maxDets=100; arrays in order [AP, AP50, AP75, APs, APm, APl, AR1, AR10, AR100, ARs, ARm, ARl]",
     "AR50": "COCOeval with iouThrs=[0.5], maxDets=100 -> stats[8] (Average Recall at IoU=0.50)"
   },
-  "notes": "post-train eval for v2_mal_g30_seed0; best_stg2 (final stage, epoch>=130)"
+  "notes": "post-train eval for v2_mal_g30_seed0; best_stg2 (final stage, epoch>=130)",
+  "prf_legacy_before_all_images_fix": {
+    "prf_at_conf": {
+      "tp": 27,
+      "fp": 4,
+      "fn": 60,
+      "n_selected_preds": 31,
+      "precision": 0.8709677419354839,
+      "recall": 0.3103448275862069,
+      "f1": 0.4576271186440678
+    },
+    "best_f1": {
+      "score_threshold": 0.54,
+      "tp": 50,
+      "fp": 18,
+      "fn": 37,
+      "precision": 0.7352941176470589,
+      "recall": 0.5747126436781609,
+      "f1": 0.6451612903225806
+    },
+    "note": "computed by pre-fix eval_unified.py that skipped negative (zero-GT) images in PRF loop; do NOT cite"
+  },
+  "prf_version": "all-images-v2"
 }
