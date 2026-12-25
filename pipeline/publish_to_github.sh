@@ -96,6 +96,10 @@ fi
 cd "$NEW"
 if git status -sb | grep -q '\[ahead'; then
   log "push attempt"
-  AUTO_PUSH_SKIP=1 GIT_TERMINAL_PROMPT=0 timeout 90 git push origin HEAD:experiment/validation-audit >>"$LOG" 2>&1 \
-    && log "push ok" || log "push failed (auth?)"
+  if AUTO_PUSH_SKIP=1 GIT_TERMINAL_PROMPT=0 timeout 30 git push origin HEAD:experiment/validation-audit >>"$LOG" 2>&1; then
+    log "push ok"
+    git rev-parse HEAD > "$OLD/.git/github_review_last_seen_sha" 2>/dev/null || true
+  else
+    log "push failed (auth?)"
+  fi
 fi
