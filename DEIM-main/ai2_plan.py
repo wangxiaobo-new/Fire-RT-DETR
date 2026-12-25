@@ -25,6 +25,7 @@ def build(mode, seed):
 
 
 if __name__ == '__main__':
+    print('AI2 archived: no new training. See experiment/ai2-recall@02782d9.')
     for mode in MODES:
         for seed in range(3):
             path, text = build(mode, seed)

@@ -1,3 +1,6 @@
+[AI2 已撤回下方执行顺序，18 项配置仅存档，不训练。C0 seed0 与 AttnRes 三个种子已有对应结果。]
+最新交接 https://github.com/wangxiaobo-new/Fire-RT-DETR/blob/02782d9/AI2_RECALL.md
+
 [AI2 / WorkBuddy 独立审阅与试验提案；不是原训练 AI 的已完成结果]
 审阅基点 1d9e272；不要覆盖原队列，不要用已有 test 选结构。本分支只供独立验证。
 
