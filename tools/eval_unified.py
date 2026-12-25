@@ -275,7 +275,8 @@ def main() -> None:
                                                      use_amp=args.amp)
 
     coco_gt = COCO(str(ann_file))
-    gt_anns = collections.defaultdict(list)
+    # AI2: include empty images in both fixed-threshold and grid-search FP.
+    gt_anns = {int(i): [] for i in coco_gt.getImgIds()}
     for ann in coco_gt.loadAnns(coco_gt.getAnnIds()):
         gt_anns[int(ann["image_id"])].append(ann)
     n_gt = sum(len(v) for v in gt_anns.values())
@@ -307,6 +308,7 @@ def main() -> None:
 
     result = {
         "tool": "tools/eval_unified.py",
+        "prf_protocol": "all-images-v2",
         "evaluated_at": datetime.now().isoformat(timespec="seconds"),
         "split_role": "val (model selection only; never used for final reporting as test)" if args.split == "val"
                       else "test (final one-shot evaluation of the val-selected checkpoint)",
