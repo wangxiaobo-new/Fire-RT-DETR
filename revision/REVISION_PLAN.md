@@ -42,8 +42,8 @@
 
 | ID | 内容 | 状态 | 证据/备注 |
 |---|---|---|---|
-| R-1 | 逐条回复 31 条意见（结构：意见摘要 → 修改动作 → 位置/证据） | TODO | 可用 `/rebuttal`；所有数值必须与修订稿一致 |
-| R-2 | 修订稿全文英文定稿 + 图表/引用/数字一致性核查 | TODO | `/paper-claim-audit`、`/citation-audit`、`/integrity-forensics` |
+| R-1 | 逐条回复 31 条意见（结构：意见摘要 → 修改动作 → 位置/证据） | N/A | 用户确认后续转投，本轮不写 response letter；相关证据仍保留在 `REVIEW_COMPLIANCE_AUDIT.md` 供改稿使用 |
+| R-2 | 修订稿全文英文定稿 + 图表/引用/数字一致性核查 | DOING | 后续转投前完成；本轮先产出 `revision/METHOD_SPEC.md`、新图 `revision/figures/*`、评估/分析产物；不做本轮 response letter |
 
 ## 进度日志
 
@@ -104,3 +104,5 @@
   2. 运行唯一候选“重叠框支持度重排”脚本（复制自审阅分支）：unit tests 6 OK；seed0 `v2_dcca_r03_seed0_retry` val 结果 delta_tp=+1 (<2) → 按停止规则停止，不跑 seed1/2、不重训、不访问 test；记录 `revision/AI2_RECALL_RESPONSE.md`；
   3. 不中断进行中的 `attnresv2_queue`（收到反馈前已启动）；不启动任何新训练；local main 提交 `b9a6cfa` 已通过镜像仓库 `publish_to_github.sh` 推送到 GitHub `experiment/validation-audit@a822897`（旧 Forgejo remote 仍不可用）。
 - 2026-12-26：`v2_dhf_attnresv2_nocoordatt_seed0` 于 12-25 23:16 完成（150 epoch，best_ep=134）：val AP 0.2637 / AP50 0.5763 / AP75 0.2118 / APs 0.0420（统一 val-only 评估，遵循 AI2_RECALL 不访问 test；`experiments/runs/v2_dhf_attnresv2_nocoordatt_seed0/eval_val.json`）。P0 诊断（`revision/attnres_v2_alpha_diagnostics.md/json`）显示 stage4 各模块归一化熵仍 0.9998–0.9999、max α≈1/T（近乎完全均匀），stage5 略降（0.931–0.953）仍接近均匀 → 最小修正未解决退化；结论：AttnRes v1/v2 均不作为论文主贡献，停止在该方向追加训练（遵守 AI2_RECALL 不启动新训练）；后续转向 Phase C 文稿/对比/回复信。
+
+- 2026-12-26（续）：用户确认后续转投、不写本轮 response letter；继续按审稿意见自动化改稿证据。已补充 B7 分布图（`revision/figures/bbox_distribution_clean_split_v2.png` + `bbox_distribution_clean_split_v2.json`）、B6 FP/负样本可视化（`revision/figures/fp_examples_*.png`、`negative_test_images.png`、`tools/analysis/make_revision_figures.py`）、方法/公式/超参数/评估口径技术规范 `revision/METHOD_SPEC.md`（含修正后的 IDCT 公式、DCCA/MAL 实现、all-images-v2 指标定义、benchmark 协议与结果表、B6/B7 统计）；B5 火焰专用方法对比与英文稿件正文修订留待后续。
