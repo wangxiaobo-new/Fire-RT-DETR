@@ -144,3 +144,19 @@ class AttnResHistoryFusion(nn.Module):
 ## 5. 一句话结论
 
 当前 AttnRes 版 DHF 的**方向是对的**（input-dependent、逐像素 depth softmax、零初始化恒等、replace 去掉容量混杂），但实现上存在多个可能抵消效果的设计问题：**输出不是 AttnRes 的凸组合而是 current+零初始化 1×1 投影、候选是冗余的累积残差切片而非 delta、只对 25% 固定通道和深层 stage 做、无注意力熵/塌缩诊断、且 replace 与 CoordAtt/容量同时变化导致归因混淆**。现有 val/test 证据（3-seed AttnRes 0.2869≈C0 0.2903，AP50↑/AP75↓）与这些缺陷的预期一致；下一步应先做 P0 权重统计诊断，再做 P1 的最小结构修正/Delta 候选/归因控制实验。
+
+---
+
+## 2026-12-26 更新：P0(v1) + AttnRes v2 结果
+
+- **v1 P0 诊断**（`revision/attnres_alpha_diagnostics.md/json`，`v2_dhf_attnres_nocoordatt_seed0/best_stg2.pth`）：
+  7 个融合模块 normalized entropy ≈ 1.0000，mean max α ≈ 1/T（完全均匀），query 范数 0.05–0.33。
+- **v2 最小修正实现**：`attnres_v2`（凸组合 + scalar gate，无 1×1 out_proj/logit 缩放，query/gate wd=0）。
+- **v2 结果**（`v2_dhf_attnresv2_nocoordatt_seed0`，150 epoch，best_ep=134）：
+  val AP 0.2637 / AP50 0.5763 / AP75 0.2118 / APs 0.0420（val-only；未访问 test）；
+  v2 P0 诊断（`revision/attnres_v2_alpha_diagnostics.md/json`）：stage4 模块 normalized entropy 0.9998–0.9999、
+  max α≈1/T；stage5 0.9314–0.9529（略偏离均匀但仍接近）→ 单靠去掉 out_proj/缩放/gate 未解决；
+  根因更可能是 D2：候选 `mem_i` 是残差累计后的高度相关切片（Delta AttnRes 已指出累积状态冗余导致 routing collapse），
+  需改用 delta/中心化候选（I1）或 ConvGRU（I3），而不是继续调 attention 形式。
+- 结论：按 AI2_RECALL“不启动新训练、不访问 test”停止 AttnRes 方向追加训练，仅作为负结果记录已做审计；
+  当前所有论文数字仍以 val-selected + 已存档 clean test 为准，新的确认性主张需另建未见场景测试。

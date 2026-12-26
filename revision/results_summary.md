@@ -85,3 +85,12 @@ Queue status: done 22/23, running 1, pending 0
 | 老 full（DHF+DCCA+MAL） | 3 | 0.2887 ± 0.0112 | 0.2574 ± 0.0144 | 0.5733 | 0.2025 | 0.5912 |
 
 - **注意 val/test 不完全一致**：γ=0.5 在 val 上均值更高（0.2935 vs 0.2799）但 test 均值略低（0.2589 vs 0.2639）；DCCA r=0.30 在 val 上更高且 test 均值与 r=0.20 接近（0.2777 vs 0.2754）；AttnRes 3-seed val 0.2869/test 0.2519，无稳定净收益。test 集仅 74 图/87 实例，且仅在 val 选模后一次性评估。
+
+## AttnRes v2 pilot (val-only, per AI2_RECALL no test access)
+
+| run | epochs | best_ep | Val AP | AP50 | AP75 | APs | AR100 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| v2_dhf_attnresv2_nocoordatt_seed0 | 150 | 134 | 0.2637 | 0.5763 | 0.2118 | 0.0420 | 0.5633 |
+
+- v2 最小修正未超过 C0（0.2903）/AttnRes v1 3-seed 均值（0.2869）；alpha 诊断仍接近均匀（stage4 entropy 0.9998–0.9999），
+  stage5 略偏（0.931–0.953）；停止该方向追加训练。

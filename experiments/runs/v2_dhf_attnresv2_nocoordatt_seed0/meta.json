@@ -1,0 +1,24 @@
+{
+  "run_id": "v2_dhf_attnresv2_nocoordatt_seed0",
+  "status": "done",
+  "started_at": "2026-12-25T19:44:26",
+  "finished_at": "2026-12-25T23:16:49",
+  "git_commit": "361810cdb4bfa04fe39d653b6120bf1efd6710c6",
+  "git_dirty": false,
+  "config": "DEIM-main/configs/paper_v2/v2_dhf_attnresv2_nocoordatt_seed0.yml",
+  "overrides": [],
+  "seed": 0,
+  "output_dir": "outputs/paper_v2/v2_dhf_attnresv2_nocoordatt_seed0",
+  "command": [
+    "/home/wxb/apps/anaconda3/envs/mambavision/bin/python3",
+    "DEIM-main/train.py",
+    "-c",
+    "DEIM-main/configs/paper_v2/v2_dhf_attnresv2_nocoordatt_seed0.yml",
+    "--output-dir",
+    "outputs/paper_v2/v2_dhf_attnresv2_nocoordatt_seed0",
+    "--seed",
+    "0"
+  ],
+  "notes": "AttnRes v2 minimal structural fix (convex gate, no 1x1 out_proj, no logit shrink, query/gate wd=0); DCCA+MAL noCoordAtt",
+  "return_code": 0
+}
