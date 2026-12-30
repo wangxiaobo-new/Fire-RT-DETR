@@ -1,0 +1,14 @@
+# Next DHF pilots scheduled after queue_attnres_center_seeds finishes (single GPU serial).
+defaults:
+  seed: 0
+runs:
+  - id: v2_full_attnres_center_seed0
+    config: DEIM-main/configs/paper_v2/v2_full_attnres_center_seed0.yml
+    output_dir: outputs/paper_v2/v2_full_attnres_center_seed0
+    seed: 0
+    notes: "DHF v3 center + CoordAtt (full variant), noCoordAtt comparison"
+  - id: v2_dhf_attnres_delta_seed0
+    config: DEIM-main/configs/paper_v2/v2_dhf_attnres_delta_seed0.yml
+    output_dir: outputs/paper_v2/v2_dhf_attnres_delta_seed0
+    seed: 0
+    notes: "DHF v4 Delta-AttnRes noCoordAtt pilot"

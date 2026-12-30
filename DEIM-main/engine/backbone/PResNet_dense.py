@@ -826,12 +826,12 @@ class AttnResHistoryFusion(nn.Module):
             self.gate_logit = nn.Parameter(torch.logit(torch.tensor(0.05)))
         else:
             # Per-block learned pseudo-query (AttnRes w_l), shared over spatial positions.
-            if self.variant == 'center':
+            if self.variant in ('center', 'delta'):
                 # Small non-zero init breaks softmax symmetry; gate keeps output near identity.
                 self.query = nn.Parameter(torch.randn(self.mem_channels) * 0.02)
             else:
                 self.query = nn.Parameter(torch.zeros(self.mem_channels))
-            if self.variant in ('v2', 'center'):
+            if self.variant in ('v2', 'center', 'delta'):
                 # v2/v3: convex mix + learnable scalar gate (no extra 1x1 projection);
                 # no 1/sqrt(C_m) logit shrink; gate initialised small (near identity).
                 self.out_proj = None
@@ -848,6 +848,23 @@ class AttnResHistoryFusion(nn.Module):
         tokens = [current_mem] + list(history_mem_list)
         # (B, T, C_m, H, W)
         v = torch.stack(tokens, dim=1)
+        if self.variant == 'delta':
+            # Delta candidates: consecutive differences in chronological order
+            # [mem_0, ..., mem_{i-1}, current] -> [d_0=mem_0, d_k=seq_k-seq_{k-1}].
+            if v.shape[1] > 1:
+                seq = torch.cat([v[:, 1:], v[:, 0:1]], dim=1)
+                deltas = torch.cat([seq[:, 0:1], seq[:, 1:] - seq[:, :-1]], dim=1)
+            else:
+                deltas = v
+            d_f = deltas.float()
+            d_norm = d_f * torch.rsqrt(d_f.pow(2).mean(dim=2, keepdim=True) + self.eps)
+            logits = (d_norm * self.query.float().view(1, 1, -1, 1, 1)).sum(dim=2) * self.scale
+            alpha = torch.softmax(logits, dim=1).to(v.dtype)
+            if not self.training:
+                self.last_alpha = alpha.detach()
+            mix_d = (alpha.unsqueeze(2) * deltas).sum(dim=1)
+            gate = torch.sigmoid(self.gate_logit)
+            return current_mem + gate * mix_d
         if self.variant in ('center', 'center_mean'):
             # Centered candidates relative to current memory: current token is exactly zero,
             # so softmax includes a "no update" option; differences make gate/query gradients
@@ -1355,11 +1372,12 @@ class DenseBlocks(nn.Module):
                     num_blocks=i + 1,
                 )
             elif fusion_mode in ('attnres', 'attn_res', 'depth_attn', 'attnres_v2',
-                                 'attnres_center', 'attnres_center_mean'):
+                                 'attnres_center', 'attnres_center_mean', 'attnres_delta'):
                 _variant = {
                     'attnres_v2': 'v2',
                     'attnres_center': 'center',
                     'attnres_center_mean': 'center_mean',
+                    'attnres_delta': 'delta',
                 }.get(fusion_mode, 'v1')
                 fusion = AttnResHistoryFusion(
                     mem_channels=self.memory_allocator.memory_channels,

@@ -1,0 +1,23 @@
+{
+  "run_id": "v2_dhf_attnres_center_seed1",
+  "status": "running",
+  "started_at": "2026-12-30T16:07:02",
+  "finished_at": null,
+  "git_commit": "db104ace761cfb3a734c6cbff60e9c57310133c3",
+  "git_dirty": false,
+  "config": "DEIM-main/configs/paper_v2/v2_dhf_attnres_center_seed1.yml",
+  "overrides": [],
+  "seed": 1,
+  "output_dir": "outputs/paper_v2/v2_dhf_attnres_center_seed1",
+  "command": [
+    "/home/wxb/apps/anaconda3/envs/mambavision/bin/python3",
+    "DEIM-main/train.py",
+    "-c",
+    "DEIM-main/configs/paper_v2/v2_dhf_attnres_center_seed1.yml",
+    "--output-dir",
+    "outputs/paper_v2/v2_dhf_attnres_center_seed1",
+    "--seed",
+    "1"
+  ],
+  "notes": "DHF v3 center seed1"
+}

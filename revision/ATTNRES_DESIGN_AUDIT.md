@@ -186,3 +186,15 @@ class AttnResHistoryFusion(nn.Module):
 - `v2_dhf_attnres_centermean_seed0`（val-only，best_ep=141）：AP 0.2818 / AP50 0.6197 / AP75 0.2147 / APs 0.1018 / APm 0.1718 / APl 0.3970 / AR100 0.5337。
 - P0 诊断（`revision/attnres_center_alpha_diagnostics.md/json`）：center 的 α 归一化熵仍≈0.9998（stage4；stage5 0.94–0.98），gate σ≈0.05 几乎未变，query 模型也未明显分化；因此首轮 +0.0267 AP 相对 center_mean 不能归因于学到的深度选择，可能来自中心化残差本身、随机初始化差异（center 的小随机 query 消耗 RNG 改变后续初始化）或单 seed 波动。
 - 需 seed1/2 复核 center 与 center_mean（4 runs ≈14h，val-only），确认是否稳定；若 center 稳定优于 center_mean/C0 再考虑扩展到 full+CoordAtt 或对 query 做不扰动 RNG 的确定性初始化。
+
+### 2026-12-30 续：Delta-AttnRes v4 与 full center 配置（排队）
+
+- 新增 `attnres_delta`：按时间顺序对 `[mem_0,...,mem_{i-1},current]` 取相邻差分
+  `d_0=seq_0, d_k=seq_k-seq_{k-1}`，对差分做逐像素 depth softmax，输出
+  `current + σ(gate)·Σ α_t d_t`（针对 D2 累积候选冗余；无 CoordAtt、replace memory）。
+  配置 `v2_dhf_attnres_delta_seed0.yml`（46.684M，forward/backward smoke OK）。
+- 新增 `v2_full_attnres_center_seed0.yml`：center v3 + CoordAtt（`dense_use_coordatt=true`；
+  46.801M，smoke OK），用于对比 old full（seed0 val 0.2810）及确认 CoordAtt 交互。
+- 队列 `experiments/queue_attnres_next.yaml` 含上述 2 runs（约 7h，val-only）；
+  `pipeline/run_next_after_center.sh` 已准备，将在当前 `attnres_center_seeds_queue`
+  结束后自动串行启动（单卡不并发）。
