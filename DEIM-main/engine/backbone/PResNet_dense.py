@@ -816,28 +816,58 @@ class AttnResHistoryFusion(nn.Module):
         self.mem_channels = int(mem_channels)
         self.num_blocks = int(num_blocks)
         self.variant = str(variant)
-        # Per-block learned pseudo-query (AttnRes w_l), shared over spatial positions.
-        self.query = nn.Parameter(torch.zeros(self.mem_channels))
         self.eps = 1e-6
         self.last_alpha = None
-        if self.variant == 'v2':
-            # Revision v2: convex mix + learnable scalar gate (no extra 1x1 projection);
-            # no 1/sqrt(C_m) logit shrink; gate initialised small so baseline stays near-identity
-            # but query receives non-zero gradients from step 1.
+        if self.variant == 'center_mean':
+            # v3 control: uniform weights over centered candidates; only scalar gate is learned.
+            self.query = None
             self.out_proj = None
             self.scale = 1.0
             self.gate_logit = nn.Parameter(torch.logit(torch.tensor(0.05)))
         else:
-            # v1 legacy: zero-init residual projection (exact identity at init).
-            self.out_proj = nn.Conv2d(self.mem_channels, self.mem_channels, kernel_size=1, bias=False)
-            nn.init.zeros_(self.out_proj.weight)
-            self.scale = self.mem_channels ** -0.5
-            self.gate_logit = None
+            # Per-block learned pseudo-query (AttnRes w_l), shared over spatial positions.
+            if self.variant == 'center':
+                # Small non-zero init breaks softmax symmetry; gate keeps output near identity.
+                self.query = nn.Parameter(torch.randn(self.mem_channels) * 0.02)
+            else:
+                self.query = nn.Parameter(torch.zeros(self.mem_channels))
+            if self.variant in ('v2', 'center'):
+                # v2/v3: convex mix + learnable scalar gate (no extra 1x1 projection);
+                # no 1/sqrt(C_m) logit shrink; gate initialised small (near identity).
+                self.out_proj = None
+                self.scale = 1.0
+                self.gate_logit = nn.Parameter(torch.logit(torch.tensor(0.05)))
+            else:
+                # v1 legacy: zero-init residual projection (exact identity at init).
+                self.out_proj = nn.Conv2d(self.mem_channels, self.mem_channels, kernel_size=1, bias=False)
+                nn.init.zeros_(self.out_proj.weight)
+                self.scale = self.mem_channels ** -0.5
+                self.gate_logit = None
 
     def forward(self, query_idx, current_mem, history_mem_list):
         tokens = [current_mem] + list(history_mem_list)
         # (B, T, C_m, H, W)
         v = torch.stack(tokens, dim=1)
+        if self.variant in ('center', 'center_mean'):
+            # Centered candidates relative to current memory: current token is exactly zero,
+            # so softmax includes a "no update" option; differences make gate/query gradients
+            # non-degenerate even when raw candidates are highly correlated (D2 fix).
+            cur = v[:, 0:1]
+            d = v - cur
+            T = v.shape[1]
+            if self.variant == 'center':
+                d_f = d.float()
+                d_norm = d_f * torch.rsqrt(d_f.pow(2).mean(dim=2, keepdim=True) + self.eps)
+                logits = (d_norm * self.query.float().view(1, 1, -1, 1, 1)).sum(dim=2) * self.scale
+                alpha = torch.softmax(logits, dim=1).to(v.dtype)
+            else:
+                alpha = torch.full((v.shape[0], T, v.shape[3], v.shape[4]),
+                                   1.0 / T, device=v.device, dtype=v.dtype)
+            if not self.training:
+                self.last_alpha = alpha.detach()
+            mix_d = (alpha.unsqueeze(2) * d).sum(dim=1)
+            gate = torch.sigmoid(self.gate_logit)
+            return current_mem + gate * mix_d
         # Per-position RMSNorm over channels; fp32 for stable softmax under AMP.
         v_f = v.float()
         v_norm = v_f * torch.rsqrt(v_f.pow(2).mean(dim=2, keepdim=True) + self.eps)
@@ -1324,11 +1354,17 @@ class DenseBlocks(nn.Module):
                     mem_channels=self.memory_allocator.memory_channels,
                     num_blocks=i + 1,
                 )
-            elif fusion_mode in ('attnres', 'attn_res', 'depth_attn', 'attnres_v2'):
+            elif fusion_mode in ('attnres', 'attn_res', 'depth_attn', 'attnres_v2',
+                                 'attnres_center', 'attnres_center_mean'):
+                _variant = {
+                    'attnres_v2': 'v2',
+                    'attnres_center': 'center',
+                    'attnres_center_mean': 'center_mean',
+                }.get(fusion_mode, 'v1')
                 fusion = AttnResHistoryFusion(
                     mem_channels=self.memory_allocator.memory_channels,
                     num_blocks=i + 1,
-                    variant='v2' if fusion_mode == 'attnres_v2' else 'v1',
+                    variant=_variant,
                 )
             else:
                 # fixed_query 模式共享一个 fusion（内部通过 block_queries[query_idx] 区分）

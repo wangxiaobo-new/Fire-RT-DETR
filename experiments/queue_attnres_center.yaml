@@ -1,0 +1,15 @@
+# DHF v3 centered-candidate pilots (continue DHF improvement after P0 diagnostics).
+# Single RTX 5070 serial; paper_v2 configs with explicit freeze; val only for selection; no test access.
+defaults:
+  seed: 0
+runs:
+  - id: v2_dhf_attnres_center_seed0
+    config: DEIM-main/configs/paper_v2/v2_dhf_attnres_center_seed0.yml
+    output_dir: outputs/paper_v2/v2_dhf_attnres_center_seed0
+    seed: 0
+    notes: "DHF v3 center: centered candidates (v_t-current) + learned depth softmax + scalar gate; noCoordAtt; DCCA+MAL"
+  - id: v2_dhf_attnres_centermean_seed0
+    config: DEIM-main/configs/paper_v2/v2_dhf_attnres_centermean_seed0.yml
+    output_dir: outputs/paper_v2/v2_dhf_attnres_centermean_seed0
+    seed: 0
+    notes: "DHF v3 control: uniform centered-candidate mixing + scalar gate; noCoordAtt; DCCA+MAL"

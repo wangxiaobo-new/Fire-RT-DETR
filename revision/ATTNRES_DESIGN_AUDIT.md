@@ -160,3 +160,22 @@ class AttnResHistoryFusion(nn.Module):
   需改用 delta/中心化候选（I1）或 ConvGRU（I3），而不是继续调 attention 形式。
 - 结论：按 AI2_RECALL“不启动新训练、不访问 test”停止 AttnRes 方向追加训练，仅作为负结果记录已做审计；
   当前所有论文数字仍以 val-selected + 已存档 clean test 为准，新的确认性主张需另建未见场景测试。
+
+---
+
+## 2026-12-30 更新：v2 失败根因诊断 + v3 中心化候选（center / center_mean）
+
+- **v2 失败根因**：检查 `v2_dhf_attnresv2_nocoordatt_seed0/best_stg2.pth`：
+  7 个融合模块 `gate_logit` 仅从初值 -2.944 变为 -2.865~-2.894（σ≈0.053），
+  query 范数仅 0.07–0.31（几乎未学习）；结合 P0 α 仍均匀 → 由于候选 `mem_i` 高度相关，
+  `mix−current≈0`，导致 gate/query 梯度退化，与 D2（累积候选冗余）一致。
+- **v3 设计**：中心化候选 `d_t = v_t − current_mem`（current token 恒为 0，softmax 自动包含
+  “不更新”选项），仅对差值做 depth softmax / 均匀混合，输出
+  `current_mem + σ(gate_logit) * Σ_t α_t d_t`；`center` 使用小随机初始化 query（std=0.02）
+  打破对称；`center_mean` 为同结构均匀权重对照（仅学 scalar gate）。
+- **配置/队列**：`v2_dhf_attnres_center_seed0.yml`、`v2_dhf_attnres_centermean_seed0.yml`
+  （均 noCoordAtt、DCCA r=0.2、MAL γ=2.0、replace memory、显式 freeze；参数量
+  46.6843M / 46.6837M；forward/backward smoke 通过），
+  queue `experiments/queue_attnres_center.yaml`（2 runs，约 7h）；按 AI2_RECALL 只在 val 评估，
+  不访问 test。判读门槛沿用 ATTNRES_DESIGN_AUDIT/AI2：center 相对 C0（0.2903）与原 AttnRes
+  v1/v2 至少 +0.5 个百分点、且优于 center_mean 才继续扩展。
