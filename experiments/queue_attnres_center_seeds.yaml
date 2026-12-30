@@ -1,0 +1,24 @@
+# Confirmation seeds for DHF v3 centered AttnRes pilots (val-only, no test access).
+defaults:
+  seed: 0
+runs:
+  - id: v2_dhf_attnres_center_seed1
+    config: DEIM-main/configs/paper_v2/v2_dhf_attnres_center_seed1.yml
+    output_dir: outputs/paper_v2/v2_dhf_attnres_center_seed1
+    seed: 1
+    notes: "DHF v3 center seed1"
+  - id: v2_dhf_attnres_center_seed2
+    config: DEIM-main/configs/paper_v2/v2_dhf_attnres_center_seed2.yml
+    output_dir: outputs/paper_v2/v2_dhf_attnres_center_seed2
+    seed: 2
+    notes: "DHF v3 center seed2"
+  - id: v2_dhf_attnres_centermean_seed1
+    config: DEIM-main/configs/paper_v2/v2_dhf_attnres_centermean_seed1.yml
+    output_dir: outputs/paper_v2/v2_dhf_attnres_centermean_seed1
+    seed: 1
+    notes: "DHF v3 centermean control seed1"
+  - id: v2_dhf_attnres_centermean_seed2
+    config: DEIM-main/configs/paper_v2/v2_dhf_attnres_centermean_seed2.yml
+    output_dir: outputs/paper_v2/v2_dhf_attnres_centermean_seed2
+    seed: 2
+    notes: "DHF v3 centermean control seed2"

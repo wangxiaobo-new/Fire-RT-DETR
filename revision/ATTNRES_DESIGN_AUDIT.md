@@ -179,3 +179,10 @@ class AttnResHistoryFusion(nn.Module):
   queue `experiments/queue_attnres_center.yaml`（2 runs，约 7h）；按 AI2_RECALL 只在 val 评估，
   不访问 test。判读门槛沿用 ATTNRES_DESIGN_AUDIT/AI2：center 相对 C0（0.2903）与原 AttnRes
   v1/v2 至少 +0.5 个百分点、且优于 center_mean 才继续扩展。
+
+### 2026-12-30 结果：DHF v3 center / center_mean 首轮
+
+- `v2_dhf_attnres_center_seed0`（val-only，best_ep=60）：**AP 0.3085 / AP50 0.6390 / AP75 0.2807 / APs 0.2077 / APm 0.2062 / APl 0.4207 / AR100 0.5786**。
+- `v2_dhf_attnres_centermean_seed0`（val-only，best_ep=141）：AP 0.2818 / AP50 0.6197 / AP75 0.2147 / APs 0.1018 / APm 0.1718 / APl 0.3970 / AR100 0.5337。
+- P0 诊断（`revision/attnres_center_alpha_diagnostics.md/json`）：center 的 α 归一化熵仍≈0.9998（stage4；stage5 0.94–0.98），gate σ≈0.05 几乎未变，query 模型也未明显分化；因此首轮 +0.0267 AP 相对 center_mean 不能归因于学到的深度选择，可能来自中心化残差本身、随机初始化差异（center 的小随机 query 消耗 RNG 改变后续初始化）或单 seed 波动。
+- 需 seed1/2 复核 center 与 center_mean（4 runs ≈14h，val-only），确认是否稳定；若 center 稳定优于 center_mean/C0 再考虑扩展到 full+CoordAtt 或对 query 做不扰动 RNG 的确定性初始化。

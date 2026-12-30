@@ -1,0 +1,125 @@
+{
+  "config": "DEIM-main/configs/paper_v2/v2_dhf_attnres_center_seed0.yml",
+  "checkpoint": "outputs/paper_v2/v2_dhf_attnres_center_seed0/best_stg1.pth",
+  "weights_source": "ema.module",
+  "batches": 8,
+  "n_modules": 7,
+  "modules": [
+    {
+      "module": "backbone.res_layers.2.blocks.0.fusion",
+      "num_candidates_T": 2,
+      "n_positions": 65536,
+      "mean_norm_entropy": 0.999792218208313,
+      "uniform_norm_entropy": 1.0,
+      "mean_max_alpha": 0.5036671981215477,
+      "uniform_max_alpha": 0.5,
+      "frac_pixels_max_lt_0.5": 0.0,
+      "frac_pixels_max_gt_0.7": 0.0,
+      "mean_alpha_per_candidate": [
+        0.5029,
+        0.4971
+      ]
+    },
+    {
+      "module": "backbone.res_layers.2.blocks.1.fusion",
+      "num_candidates_T": 3,
+      "n_positions": 65536,
+      "mean_norm_entropy": 0.999898687005043,
+      "uniform_norm_entropy": 1.0,
+      "mean_max_alpha": 0.3367118015885353,
+      "uniform_max_alpha": 0.3333333333333333,
+      "frac_pixels_max_lt_0.5": 1.0,
+      "frac_pixels_max_gt_0.7": 0.0,
+      "mean_alpha_per_candidate": [
+        0.3304,
+        0.3332,
+        0.3364
+      ]
+    },
+    {
+      "module": "backbone.res_layers.2.blocks.2.fusion",
+      "num_candidates_T": 4,
+      "n_positions": 65536,
+      "mean_norm_entropy": 0.998981162905693,
+      "uniform_norm_entropy": 1.0,
+      "mean_max_alpha": 0.2599809691309929,
+      "uniform_max_alpha": 0.25,
+      "frac_pixels_max_lt_0.5": 1.0,
+      "frac_pixels_max_gt_0.7": 0.0,
+      "mean_alpha_per_candidate": [
+        0.2343,
+        0.2517,
+        0.2599,
+        0.2541
+      ]
+    },
+    {
+      "module": "backbone.res_layers.2.blocks.3.fusion",
+      "num_candidates_T": 5,
+      "n_positions": 65536,
+      "mean_norm_entropy": 0.9995643794536591,
+      "uniform_norm_entropy": 1.0,
+      "mean_max_alpha": 0.20727692916989326,
+      "uniform_max_alpha": 0.2,
+      "frac_pixels_max_lt_0.5": 1.0,
+      "frac_pixels_max_gt_0.7": 0.0,
+      "mean_alpha_per_candidate": [
+        0.1928,
+        0.1975,
+        0.1993,
+        0.2033,
+        0.2071
+      ]
+    },
+    {
+      "module": "backbone.res_layers.2.blocks.4.fusion",
+      "num_candidates_T": 6,
+      "n_positions": 65536,
+      "mean_norm_entropy": 0.999839261174202,
+      "uniform_norm_entropy": 1.0,
+      "mean_max_alpha": 0.17153219133615494,
+      "uniform_max_alpha": 0.16666666666666666,
+      "frac_pixels_max_lt_0.5": 1.0,
+      "frac_pixels_max_gt_0.7": 0.0,
+      "mean_alpha_per_candidate": [
+        0.1647,
+        0.163,
+        0.166,
+        0.1664,
+        0.1713,
+        0.1686
+      ]
+    },
+    {
+      "module": "backbone.res_layers.3.blocks.0.fusion",
+      "num_candidates_T": 2,
+      "n_positions": 16384,
+      "mean_norm_entropy": 0.9797085374593735,
+      "uniform_norm_entropy": 1.0,
+      "mean_max_alpha": 0.5664470046758652,
+      "uniform_max_alpha": 0.5,
+      "frac_pixels_max_lt_0.5": 0.0,
+      "frac_pixels_max_gt_0.7": 0.00128173828125,
+      "mean_alpha_per_candidate": [
+        0.4339,
+        0.5661
+      ]
+    },
+    {
+      "module": "backbone.res_layers.3.blocks.1.fusion",
+      "num_candidates_T": 3,
+      "n_positions": 16384,
+      "mean_norm_entropy": 0.9402024149894714,
+      "uniform_norm_entropy": 1.0,
+      "mean_max_alpha": 0.4111277274787426,
+      "uniform_max_alpha": 0.3333333333333333,
+      "frac_pixels_max_lt_0.5": 1.0,
+      "frac_pixels_max_gt_0.7": 0.0,
+      "mean_alpha_per_candidate": [
+        0.1959,
+        0.3931,
+        0.4109
+      ]
+    }
+  ]
+}

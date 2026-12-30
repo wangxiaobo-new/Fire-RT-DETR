@@ -1,0 +1,24 @@
+{
+  "run_id": "v2_dhf_attnres_center_seed0",
+  "status": "done",
+  "started_at": "2026-12-30T08:48:37",
+  "finished_at": "2026-12-30T12:21:27",
+  "git_commit": "5dc75aab7dff2ce30d1987ba864dc163427a1108",
+  "git_dirty": false,
+  "config": "DEIM-main/configs/paper_v2/v2_dhf_attnres_center_seed0.yml",
+  "overrides": [],
+  "seed": 0,
+  "output_dir": "outputs/paper_v2/v2_dhf_attnres_center_seed0",
+  "command": [
+    "/home/wxb/apps/anaconda3/envs/mambavision/bin/python3",
+    "DEIM-main/train.py",
+    "-c",
+    "DEIM-main/configs/paper_v2/v2_dhf_attnres_center_seed0.yml",
+    "--output-dir",
+    "outputs/paper_v2/v2_dhf_attnres_center_seed0",
+    "--seed",
+    "0"
+  ],
+  "notes": "DHF v3 center: centered candidates (v_t-current) + learned depth softmax + scalar gate; noCoordAtt; DCCA+MAL",
+  "return_code": 0
+}
