@@ -1,8 +1,8 @@
 {
   "run_id": "v2_dhf_attnres_center_seed1",
-  "status": "running",
+  "status": "done",
   "started_at": "2026-12-30T16:07:02",
-  "finished_at": null,
+  "finished_at": "2026-12-30T21:47:52",
   "git_commit": "db104ace761cfb3a734c6cbff60e9c57310133c3",
   "git_dirty": false,
   "config": "DEIM-main/configs/paper_v2/v2_dhf_attnres_center_seed1.yml",
@@ -19,5 +19,6 @@
     "--seed",
     "1"
   ],
-  "notes": "DHF v3 center seed1"
+  "notes": "DHF v3 center seed1",
+  "return_code": 0
 }

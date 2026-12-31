@@ -198,3 +198,12 @@ class AttnResHistoryFusion(nn.Module):
 - 队列 `experiments/queue_attnres_next.yaml` 含上述 2 runs（约 7h，val-only）；
   `pipeline/run_next_after_center.sh` 已准备，将在当前 `attnres_center_seeds_queue`
   结束后自动串行启动（单卡不并发）。
+
+### 2026-12-31：v3/v4 确认结果
+
+- **center 3-seed（val）**：0.3085 / 0.2764 / 0.2792 → **AP 0.2880 ± 0.0178**，AP50 0.6024，AP75 0.2525，APs 0.1751（best_ep 60/81/136）。
+- **centermean 3-seed（val）**：0.2818 / 0.2813 / 0.2880 → **AP 0.2837 ± 0.0037**，AP50 0.5959，AP75 0.2495，APs 0.1293（best_ep 141/131/142）。
+- seed 配对 ΔAP(center−centermean) = +0.0267 / −0.0049 / −0.0088：仅 1/3 为正，未达到预设“≥+0.5 个百分点且 2/3 配对为正”的门槛；center seed0 的 0.3085 是单 seed 离群，学到的 depth attention 仍未稳定优于均匀 center 混合（与 α 熵≈0.9998 一致）。
+- **full center seed0**（center+CoordAtt，val-only）：0.3038 / AP50 0.6323 / AP75 0.2492 / APs 0.0946（best_ep 77）；单 seed 高于 old full seed0 0.2810 及 full 3-seed 均值 0.2887±0.0112，但无完整 control/多 seed，不能下结论。
+- **Delta-AttnRes v4 seed0**（val-only）：0.2903 / AP50 0.5965 / AP75 0.2320 / APs 0.1398（best_ep 137）；与 AttnRes v1 均值 0.2869/ C0 0.2903 接近，无显著增益。
+- 结论：中心化残差/差分候选本身可用（center_mean .2837 较稳定、center 均值 .2880），但当前单 query + 小 gate 的 depth softmax 仍未学出显著路由收益；下一步若继续，需对 full center 做多 seed + full centermean 对照确认 CoordAtt 交互，或转向 ConvGRU/write-gate 等机制；按 AI2_RECALL 当前均未访问 test。

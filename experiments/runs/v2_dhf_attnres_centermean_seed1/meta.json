@@ -1,0 +1,24 @@
+{
+  "run_id": "v2_dhf_attnres_centermean_seed1",
+  "status": "done",
+  "started_at": "2026-12-31T01:19:42",
+  "finished_at": "2026-12-31T06:48:19",
+  "git_commit": "adb17f508ad2427ce07a29d5804372af27980bd1",
+  "git_dirty": true,
+  "config": "DEIM-main/configs/paper_v2/v2_dhf_attnres_centermean_seed1.yml",
+  "overrides": [],
+  "seed": 1,
+  "output_dir": "outputs/paper_v2/v2_dhf_attnres_centermean_seed1",
+  "command": [
+    "/home/wxb/apps/anaconda3/envs/mambavision/bin/python3",
+    "DEIM-main/train.py",
+    "-c",
+    "DEIM-main/configs/paper_v2/v2_dhf_attnres_centermean_seed1.yml",
+    "--output-dir",
+    "outputs/paper_v2/v2_dhf_attnres_centermean_seed1",
+    "--seed",
+    "1"
+  ],
+  "notes": "DHF v3 centermean control seed1",
+  "return_code": 0
+}

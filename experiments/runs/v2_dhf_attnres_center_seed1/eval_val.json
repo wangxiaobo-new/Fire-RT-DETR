@@ -1,0 +1,83 @@
+{
+  "tool": "tools/eval_unified.py",
+  "evaluated_at": "2026-12-31T23:26:16",
+  "split_role": "val (model selection only; never used for final reporting as test)",
+  "split": "val",
+  "inference_precision": "fp32",
+  "config": "DEIM-main/configs/paper_v2/v2_dhf_attnres_center_seed1.yml",
+  "checkpoint": {
+    "checkpoint_path": "outputs/paper_v2/v2_dhf_attnres_center_seed1/best_stg1.pth",
+    "checkpoint_sha256": "916e2867bda338aab40b63110e31397e9e1ea3bfefc75e220f46acaf6f6bc852",
+    "checkpoint_keys": [
+      "criterion",
+      "date",
+      "ema",
+      "last_epoch",
+      "model",
+      "optimizer",
+      "postprocessor"
+    ],
+    "checkpoint_last_epoch": 81,
+    "checkpoint_date": "2026-12-30T19:31:32.603690",
+    "weights_source": "ema.module"
+  },
+  "dataset": {
+    "img_dir": "/home/wxb/mamba-main/VMamba/imagedata/clean_split_v2/val",
+    "ann_file": "/home/wxb/mamba-main/VMamba/imagedata/clean_split_v2/val/annotations_for_training.json",
+    "ann_sha256": "ff135387f428a37fc54dd7477e7eb72d937e66e419b197bc58beb4c94bd60727",
+    "n_images": 74,
+    "n_instances": 98,
+    "n_negative_images": 15,
+    "n_predicted_images": 74,
+    "n_predictions": 22200
+  },
+  "coco_metrics": {
+    "AP": 0.27641037303269006,
+    "AP50": 0.5810863904689046,
+    "AP75": 0.21557621659320167,
+    "APs": 0.16532724476174557,
+    "APm": 0.13691933143740828,
+    "APl": 0.413965716167605,
+    "AR1": 0.25816326530612244,
+    "AR10": 0.4030612244897959,
+    "AR100": 0.5448979591836735,
+    "ARs": 0.3,
+    "ARm": 0.495,
+    "ARl": 0.6239999999999999,
+    "AR50": 0.8877551020408163,
+    "AR50_maxDets1": 0.4897959183673469,
+    "AR50_maxDets10": 0.7653061224489796
+  },
+  "prf_version": "all-images-v2",
+  "prf_at_conf": {
+    "rule": "all-images-v2: per-image greedy matching over ALL images (contrast: annotations dict initialized for every image id including negative images); predictions sorted by score desc, best unmatched GT by IoU, match if IoU >= iou_threshold; precision=TP/(TP+FP), recall=TP/(TP+FN), F1=2PR/(P+R)",
+    "conf_threshold": 0.73,
+    "iou_threshold": 0.5,
+    "tp": 45,
+    "fp": 13,
+    "fn": 53,
+    "n_gt": 98,
+    "n_selected_preds": 58,
+    "precision": 0.7758620689655172,
+    "recall": 0.45918367346938777,
+    "f1": 0.5769230769230769
+  },
+  "best_f1": {
+    "rule": "all-images-v2: same greedy matching over ALL images; grid search over conf threshold in [0,1] with 201 points",
+    "iou_threshold": 0.5,
+    "tp": 49,
+    "fp": 20,
+    "fn": 49,
+    "n_gt": 98,
+    "n_selected_preds": 69,
+    "precision": 0.7101449275362319,
+    "recall": 0.5,
+    "f1": 0.5868263473053892,
+    "score_threshold": 0.685
+  },
+  "definitions": {
+    "coco_metrics": "pycocotools COCOeval bbox, 101-pt AP, maxDets=100; arrays in order [AP, AP50, AP75, APs, APm, APl, AR1, AR10, AR100, ARs, ARm, ARl]",
+    "AR50": "COCOeval with iouThrs=[0.5], maxDets=100 -> stats[8] (Average Recall at IoU=0.50)"
+  },
+  "notes": "val-only eval per AI2_RECALL"
+}
